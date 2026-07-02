@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const title = "Blog ANYWHERE - Géolocalisation & sécurité des véhicules en Côte d'Ivoire";
+const description = "Conseils, guides et actualités sur la géolocalisation GPS, la sécurité et la gestion de flotte de véhicules en Côte d'Ivoire.";
+
+const fmtDate = (d) =>
+  new Date(d).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<Base title={title} description={description}>
+  <div class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="/">Accueil</a><span aria-hidden="true">/</span>Blog
+      </nav>
+      <h1>Le blog ANYWHERE</h1>
+      <p class="page-sub">
+        Conseils et actualités sur la géolocalisation, la sécurité et la gestion de flotte en Côte d'Ivoire.
+      </p>
+    </div>
+  </div>
+
+  <div class="blog-list">
+    {posts.length === 0 && (
+      <p class="blog-empty">Les premiers articles arrivent bientôt. Revenez vite !</p>
+    )}
+    {posts.map((post) => (
+      <a class="post-card" href={`/blog/${post.id}/`}>
+        {post.data.image && (
+          <img class="post-card-cover" src={post.data.image} alt="" loading="lazy" />
+        )}
+        <div class="post-card-body">
+          <span class="post-meta">{fmtDate(post.data.pubDate)}</span>
+          <h2>{post.data.title}</h2>
+          <p class="post-excerpt">{post.data.description}</p>
+          {post.data.tags.length > 0 && (
+            <div class="post-tags">
+              {post.data.tags.map((t) => <span class="post-tag">{t}</span>)}
+            </div>
+          )}
+          <span class="post-readmore">Lire l'article →</span>
+        </div>
+      </a>
+    ))}
+  </div>
+</Base>

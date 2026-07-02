@@ -1,0 +1,677 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const title = "ANYWHERE - Smart vehicle tracking in Côte d'Ivoire";
+const description = "Track, secure and manage your vehicle fleet in real time with ANYWHERE. Remote engine cut-off, trip history, smart alerts. A VEKTOR solution, Abidjan.";
+
+const localBusiness = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "ANYWHERE",
+  "description": "Smart vehicle tracking solution in Côte d'Ivoire: real-time tracking, remote engine cut-off, trip history and smart alerts. A VEKTOR solution.",
+  "image": "https://anywhere.ci/assets/logo.png",
+  "url": "https://anywhere.ci/en/",
+  "telephone": "+2250566186486",
+  "email": "commercial-anywhere@mkexpertise.com",
+  "priceRange": "$$",
+  "areaServed": { "@type": "Country", "name": "Côte d'Ivoire" },
+  "sameAs": ["https://www.facebook.com/share/17Kr2aPKNx/"],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Abidjan",
+    "addressCountry": "CI"
+  },
+  "parentOrganization": { "@type": "Organization", "name": "VEKTOR" }
+};
+
+const steps = [
+  { t: "You contact us", d: "Request a quote online, by phone or WhatsApp. We advise you on the range that fits your needs." },
+  { t: "Tracker installation", d: "Our technicians install the tracker in Abidjan, quickly and discreetly, without damaging the vehicle." },
+  { t: "Account activation", d: "You receive your access to the web and mobile app, ready to use." },
+  { t: "You track in real time", d: "Locate, secure and manage your vehicles 24/7, wherever you are." },
+];
+
+const faqs = [
+  { q: "How is the GPS tracker installed?", a: "Installation is carried out by our technicians in Abidjan, usually in under an hour, without damaging your vehicle. The tracker is fitted discreetly." },
+  { q: "How much does it cost, and what's included?", a: "The subscription includes app access, the SIM card, real-time tracking and the essential features, from 35,000 FCFA, with no commitment." },
+  { q: "Does tracking work everywhere in Côte d'Ivoire?", a: "Yes, across the whole country thanks to the mobile networks (Orange, MTN, Moov), with backup positioning in difficult areas such as tunnels and basements." },
+  { q: "What happens if my vehicle is stolen?", a: "You locate your vehicle in real time and can cut off the engine remotely from the app, then share its position with the authorities." },
+  { q: "Can I track several vehicles from one account?", a: "Yes. Whether you have 1 or 100 vehicles, you manage your entire fleet from a single app, on computer or smartphone." },
+  { q: "Is there a minimum commitment period?", a: "No, our plans have no fixed commitment period: you stay free at any time. We advise you based on your situation." },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((f) => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a },
+  })),
+};
+
+const jsonLd = [localBusiness, faqJsonLd];
+---
+
+<Base title={title} description={description} jsonLd={jsonLd} lang="en" altUrl="/">
+
+  <!-- ============== HERO ============== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-decor" aria-hidden="true"></div>
+    <div class="container hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="dot-pulse"></span>
+          Track your vehicles in real time, 24/7
+        </div>
+        <h1 class="hero-title">
+          Smart vehicle tracking,<br />
+          <span class="text-accent">anywhere, anytime.</span>
+        </h1>
+        <p class="hero-subtitle">
+          ANYWHERE lets you track, secure and stay in control of your vehicle fleet
+          from a simple app, available on all your devices.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary btn-lg">Request a free demo</a>
+          <a href="#fonctionnalites" class="btn btn-ghost btn-lg">Explore the features</a>
+        </div>
+        <p class="hero-price">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>
+          From <strong>35,000 FCFA</strong> · no commitment
+        </p>
+        <div class="hero-trust">
+          <div class="trust-item">
+            <strong>1,000+</strong>
+            <span>trackers available</span>
+          </div>
+          <div class="trust-item">
+            <strong>24/7</strong>
+            <span>continuous tracking</span>
+          </div>
+          <div class="trust-item">
+            <strong>100%</strong>
+            <span>local team in Abidjan</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div class="phone-header">
+              <img src="/assets/logo.png" alt="" class="phone-logo" width="647" height="141" />
+            </div>
+            <div class="map-area">
+              <div class="map-grid"></div>
+              <div class="map-route"></div>
+              <div class="map-pin pin-1" title="Vehicle in motion">
+                <div class="pin-pulse"></div>
+              </div>
+              <div class="map-pin pin-2" title="Parked vehicle"></div>
+              <div class="map-pin pin-3" title="Vehicle in motion">
+                <div class="pin-pulse"></div>
+              </div>
+            </div>
+            <div class="phone-info-card">
+              <div class="info-row">
+                <span class="info-label">Vehicle</span>
+                <strong>KARRY FOURGON</strong>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Status</span>
+                <strong class="status-active">● In motion</strong>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Speed</span>
+                <strong>62 km/h</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== TRUST BAR ============== -->
+  <section class="trust-bar" aria-label="Our commitments">
+    <div class="container">
+      <span class="trust-bar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Local team in Abidjan
+      </span>
+      <span class="trust-bar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        Installed by our technicians
+      </span>
+      <span class="trust-bar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        No commitment
+      </span>
+      <span class="trust-bar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Reply within 24h
+      </span>
+    </div>
+  </section>
+
+  <!-- ============== PILLARS ============== -->
+  <section class="piliers">
+    <div class="container">
+      <h2 class="sr-only">The pillars of the ANYWHERE solution</h2>
+      <div class="piliers-grid">
+        <div class="pilier-card reveal">
+          <div class="pilier-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+            </svg>
+          </div>
+          <h3>Real-time tracking</h3>
+          <p>Your vehicles' position and trips, continuously, 24 hours a day.</p>
+        </div>
+        <div class="pilier-card reveal">
+          <div class="pilier-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>Enhanced security</h3>
+          <p>Remote engine cut-off and smart alerts in case of an incident.</p>
+        </div>
+        <div class="pilier-card reveal">
+          <div class="pilier-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <h3>Full control</h3>
+          <p>Immediate decisions from your smartphone or computer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== CHALLENGES ============== -->
+  <section class="defis" id="defis">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Your challenges</span>
+        <h2>Your challenges, our answer</h2>
+        <p>
+          Individuals, businesses, fleet managers, hauliers: the question is always the same.
+          <strong>Where is my vehicle right now? And if something goes wrong, how do I react fast?</strong>
+        </p>
+      </div>
+
+      <div class="defis-table reveal" role="table">
+        <div class="defis-row defis-head" role="row">
+          <div class="defis-cell head-defi" role="columnheader">YOUR CHALLENGES</div>
+          <div class="defis-cell head-rep" role="columnheader">OUR ANSWER</div>
+        </div>
+        <div class="defis-row" role="row">
+          <div class="defis-cell defi" role="cell">Where is my vehicle right now?</div>
+          <div class="defis-cell rep" role="cell"><span class="arrow">→</span> <strong>Real-time tracking on a map</strong></div>
+        </div>
+        <div class="defis-row" role="row">
+          <div class="defis-cell defi" role="cell">Which trips did it make yesterday, last week?</div>
+          <div class="defis-cell rep" role="cell"><span class="arrow">→</span> <strong>Full history with animated playback</strong></div>
+        </div>
+        <div class="defis-row" role="row">
+          <div class="defis-cell defi" role="cell">How do I react if my vehicle is stolen?</div>
+          <div class="defis-cell rep" role="cell"><span class="arrow">→</span> <strong>Remote engine cut-off, in one click</strong></div>
+        </div>
+        <div class="defis-row" role="row">
+          <div class="defis-cell defi" role="cell">Are my drivers respecting speed limits?</div>
+          <div class="defis-cell rep" role="cell"><span class="arrow">→</span> <strong>Automatic speeding alerts</strong></div>
+        </div>
+        <div class="defis-row" role="row">
+          <div class="defis-cell defi" role="cell">How do I get notified of an important event?</div>
+          <div class="defis-cell rep" role="cell"><span class="arrow">→</span> <strong>Instant email notifications</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FEATURES ============== -->
+  <section class="features" id="fonctionnalites">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Features</span>
+        <h2>Everything you need, included.</h2>
+        <p>All the essential features are included in your ANYWHERE subscription, at no extra cost.</p>
+      </div>
+
+      <div class="features-tabs reveal">
+        <button class="tab active" data-tab="essentielles">Essentials (included)</button>
+        <button class="tab" data-tab="avancees">Advanced security (optional)</button>
+      </div>
+
+      <div class="features-grid reveal" id="features-essentielles">
+        <article class="feature-card">
+          <div class="feature-icon icon-incluse">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <h3>App access</h3>
+          <p>Full interface on computer and smartphone to manage and view your fleet at any time.</p>
+          <span class="badge badge-included">Included</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon icon-incluse">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <h3>Live tracking</h3>
+          <p>See the exact position of each of your vehicles on a map, in real time.</p>
+          <span class="badge badge-included">Included</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon icon-incluse">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3>Trip history</h3>
+          <p>Animated, chronological playback of completed routes, available at any time.</p>
+          <span class="badge badge-included">Included</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon icon-incluse">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+            </svg>
+          </div>
+          <h3>Remote engine cut-off</h3>
+          <p>Immobilise a vehicle remotely in an emergency (theft, unauthorised use), from your app.</p>
+          <span class="badge badge-included">Included</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon icon-incluse">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <h3>Email notifications</h3>
+          <p>Automatically receive important alerts about your vehicles by email.</p>
+          <span class="badge badge-included">Included</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon icon-incluse">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+          </div>
+          <h3>Speeding alerts</h3>
+          <p>Get notified as soon as a vehicle exceeds a reference speed you set.</p>
+          <span class="badge badge-included">Included</span>
+        </article>
+      </div>
+
+      <div class="features-grid reveal hidden" id="features-avancees">
+        <article class="feature-card">
+          <div class="feature-icon icon-option">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+            </svg>
+          </div>
+          <h3>Surveillance zones (Geofencing)</h3>
+          <p>Define authorised or forbidden zones on the map. Get an instant alert on every entry or exit.</p>
+          <span class="badge badge-option">Optional</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon icon-option">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+          <h3>Impact detection</h3>
+          <p>Be notified immediately in case of an impact or accident involving the vehicle.</p>
+          <span class="badge badge-option">Optional</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon icon-option">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+            </svg>
+          </div>
+          <h3>Tow detection</h3>
+          <p>An alert is triggered if the vehicle moves while the engine is off — a sign of theft by towing.</p>
+          <span class="badge badge-option">Optional</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon icon-option">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 22 12 12 22 2 12 12 2"/>
+            </svg>
+          </div>
+          <h3>Suspicious activity detection</h3>
+          <p>Abnormal vibrations or break-in attempts on a parked vehicle: you're notified immediately.</p>
+          <span class="badge badge-option">Optional</span>
+        </article>
+      </div>
+
+      <p class="features-note reveal">
+        Activating advanced security options depends on the tracker model installed on your vehicle.
+        Our team helps you choose the configuration best suited to your needs.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============== TRACKER RANGES ============== -->
+  <section class="gammes" id="gammes">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Equipment</span>
+        <h2>Two ranges of GPS trackers</h2>
+        <p>ANYWHERE relies on two ranges of GPS trackers, selected for their reliability and suited to different uses.</p>
+      </div>
+
+      <div class="gammes-grid">
+        <div class="gamme-card gamme-standard reveal">
+          <div class="gamme-header">
+            <h3>Standard Range</h3>
+            <p>Ideal for most vehicles</p>
+          </div>
+          <ul class="gamme-list">
+            <li><span class="check">✓</span> Real-time tracking</li>
+            <li><span class="check">✓</span> Full trip history</li>
+            <li><span class="check">✓</span> Remote engine cut-off</li>
+            <li><span class="check">✓</span> Suspicious activity detection</li>
+            <li><span class="check">✓</span> Backup positioning via mobile networks (tunnels, basements)</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline-light">Request a quote</a>
+        </div>
+
+        <div class="gamme-card gamme-premium reveal">
+          <div class="ribbon">RECOMMENDED</div>
+          <div class="gamme-header">
+            <h3>Premium Range</h3>
+            <p>Advanced security and features</p>
+          </div>
+          <ul class="gamme-list">
+            <li><span class="star">★</span> All Standard Range features</li>
+            <li><span class="star">★</span> Impact and collision detection</li>
+            <li><span class="star">★</span> Tow detection</li>
+            <li><span class="star">★</span> Built-in odometer</li>
+            <li><span class="star">★</span> Position backup outside network coverage</li>
+          </ul>
+          <a href="#contact" class="btn btn-light">Request a quote</a>
+        </div>
+      </div>
+
+      <p class="gammes-note reveal">
+        The choice of range depends on the vehicle type, the level of security you want and the intended use.
+        We advise you based on your situation, with no commitment.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============== HOW IT WORKS ============== -->
+  <section class="how" id="comment-ca-marche">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">How it works</span>
+        <h2>Up and running in 4 steps</h2>
+        <p>From the first contact to real-time tracking, we support you at every step.</p>
+      </div>
+      <div class="how-steps">
+        {steps.map((s, i) => (
+          <div class="how-step reveal">
+            <div class="how-step-num">{i + 1}</div>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== WHY CHOOSE US ============== -->
+  <section class="pourquoi" id="pourquoi">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Why us</span>
+        <h2>Why choose ANYWHERE</h2>
+      </div>
+
+      <div class="benefits-grid">
+        <div class="benefit-card reveal">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h3>A ready-to-use solution</h3>
+          <p>Fast installation by our technicians, immediate commissioning and personalised support from the start.</p>
+        </div>
+
+        <div class="benefit-card reveal">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+            </svg>
+          </div>
+          <h3>Tracking accessible everywhere</h3>
+          <p>App available on all your devices, wherever you are, with no complex setup.</p>
+        </div>
+
+        <div class="benefit-card reveal">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <h3>Uncompromising responsiveness</h3>
+          <p>Instant notifications and remote engine cut-off to act at the right moment, not after.</p>
+        </div>
+
+        <div class="benefit-card reveal">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3>A local partner who listens</h3>
+          <p>A team based in Abidjan, responsive technical support and a human touch.</p>
+        </div>
+
+        <div class="benefit-card reveal">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/>
+            </svg>
+          </div>
+          <h3>An evolving platform</h3>
+          <p>Features grow over time, at no extra cost for the options already included in your plan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FAQ ============== -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">FAQ</span>
+        <h2>Frequently asked questions</h2>
+        <p>Everything you need to know before getting equipped.</p>
+      </div>
+      <div class="faq-list reveal">
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary>{f.q}</summary>
+            <div class="faq-answer">{f.a}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== CONTACT / QUOTE ============== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <span class="section-tag light">Contact</span>
+          <h2>Let's talk about your project.</h2>
+          <p class="contact-lead">
+            Whether you have a single vehicle or a full fleet, contact us for a demo
+            and a quote tailored to your needs.
+          </p>
+
+          <div class="contact-channels">
+            <a href="tel:+2250566186486" class="contact-channel">
+              <div class="channel-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="channel-label">Phone</span>
+                <strong>+225 05 66 18 64 86</strong>
+              </div>
+            </a>
+
+            <a href="mailto:commercial-anywhere@mkexpertise.com" class="contact-channel">
+              <div class="channel-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </div>
+              <div>
+                <span class="channel-label">Email</span>
+                <strong>commercial-anywhere@mkexpertise.com</strong>
+              </div>
+            </a>
+
+            <a href="https://wa.me/2250566186486" class="contact-channel" target="_blank" rel="noopener">
+              <div class="channel-icon">
+                <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                  <path d="M16 0C7.2 0 0 7.2 0 16c0 2.8.7 5.5 2.1 7.9L0 32l8.3-2.2c2.3 1.3 4.9 1.9 7.7 1.9 8.8 0 16-7.2 16-16S24.8 0 16 0zm0 29.2c-2.5 0-4.9-.7-7-1.9l-.5-.3-4.9 1.3 1.3-4.8-.3-.5C3.3 20.8 2.6 18.5 2.6 16 2.6 8.6 8.6 2.6 16 2.6S29.4 8.6 29.4 16 23.4 29.2 16 29.2zm7.4-9.9c-.4-.2-2.4-1.2-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.3 1.6-.2.3-.5.3-.9.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-.9-2.2-1.3-3-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.4s1.5 3.9 1.7 4.2c.2.3 2.9 4.5 7.1 6.3 1 .4 1.8.7 2.4.9 1 .3 1.9.3 2.6.2.8-.1 2.4-1 2.8-2 .3-1 .3-1.8.2-2-.1-.2-.4-.3-.8-.5z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="channel-label">WhatsApp</span>
+                <strong>+225 05 66 18 64 86</strong>
+              </div>
+            </a>
+
+            <div class="contact-channel">
+              <div class="channel-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <span class="channel-label">Head office</span>
+                <strong>Abidjan, Côte d'Ivoire</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper reveal">
+          <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="f3442f1a-2a13-49c3-bfb8-5723d416f7ad" />
+            <input type="hidden" name="subject" value="New quote request — ANYWHERE" />
+            <input type="hidden" name="from_name" value="ANYWHERE Website (EN)" />
+            <input type="checkbox" name="botcheck" style="display:none" />
+
+            <h3>Request a quote</h3>
+            <p class="form-sub">Reply within 24 business hours</p>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="nom">Full name *</label>
+                <input type="text" id="nom" name="nom" required placeholder="Your first and last name" />
+              </div>
+              <div class="form-field">
+                <label for="telephone">Phone *</label>
+                <input type="tel" id="telephone" name="telephone" required placeholder="+225 ..." />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" required placeholder="your@email.com" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="profil">You are</label>
+                <select id="profil" name="profil">
+                  <option value="Individual">Individual</option>
+                  <option value="Business">Business</option>
+                  <option value="Fleet manager">Fleet manager</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="vehicules">Number of vehicles</label>
+                <select id="vehicules" name="vehicules">
+                  <option value="1">1 vehicle</option>
+                  <option value="2-5">2 to 5 vehicles</option>
+                  <option value="6-20">6 to 20 vehicles</option>
+                  <option value="20+">More than 20 vehicles</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="message">Your message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Briefly describe your need (vehicle type, desired security level, etc.)"></textarea>
+            </div>
+
+            <div class="h-captcha" data-captcha="true"></div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">
+              Send my request
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;margin-left:8px;vertical-align:middle">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+
+            <p class="form-disclaimer">Your information stays confidential and is only used to get back to you.</p>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deferred captcha loading: the third-party script (~100 KB) is only
+       downloaded when the contact section approaches the viewport -->
+  <script is:inline>
+    (function () {
+      var loaded = false;
+      function loadCaptcha() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.src = 'https://web3forms.com/client/script.js';
+        s.async = true;
+        s.defer = true;
+        document.head.appendChild(s);
+      }
+      var target = document.getElementById('contact');
+      if (!target || !('IntersectionObserver' in window)) { loadCaptcha(); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { io.disconnect(); loadCaptcha(); }
+        });
+      }, { rootMargin: '900px' });
+      io.observe(target);
+    })();
+  </script>
+</Base>

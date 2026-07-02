@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const fmtDate = (d) =>
+  new Date(d).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const title = `${post.data.title} - Blog ANYWHERE`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+  author: { '@type': 'Organization', name: post.data.author },
+  publisher: { '@type': 'Organization', name: 'VEKTOR' },
+  ...(post.data.image ? { image: new URL(post.data.image, Astro.site).href } : {}),
+};
+---
+
+<Base
+  title={title}
+  description={post.data.description}
+  ogType="article"
+  ogImage={post.data.image ?? '/assets/og-image.png'}
+  jsonLd={jsonLd}
+>
+  <div class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span>{post.data.title}
+      </nav>
+      <h1>{post.data.title}</h1>
+      <p class="post-meta">Publié le {fmtDate(post.data.pubDate)} · {post.data.author}</p>
+    </div>
+  </div>
+
+  <article class="prose">
+    <Content />
+  </article>
+
+  <div class="article-footer">
+    <div class="article-cta">
+      <h2>Envie de sécuriser vos véhicules ?</h2>
+      <p>Demandez une démonstration gratuite et un devis adapté à vos besoins.</p>
+      <a href="/#contact" class="btn btn-primary btn-lg">Demander un devis</a>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,214 @@
+---
+import '../styles/global.css';
+import { useTranslations } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
+
+export interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  ogType?: string;
+  jsonLd?: object;
+  lang?: Lang;
+  altUrl?: string;
+}
+
+const {
+  title,
+  description,
+  ogImage = '/assets/og-image.png',
+  ogType = 'website',
+  jsonLd,
+  lang = 'fr',
+  altUrl,
+} = Astro.props;
+
+const t = useTranslations(lang);
+const isFr = lang === 'fr';
+const home = isFr ? '/' : '/en/';
+// hreflang seulement si la page a un vrai équivalent dans l'autre langue
+// (le sélecteur de langue, lui, retombe sur l'accueil de l'autre langue)
+const hasAltPage = altUrl !== undefined;
+const altHref = altUrl ?? (isFr ? '/en/' : '/');
+const legalHref = isFr ? '/mentions-legales/' : '/en/legal/';
+const privacyHref = isFr ? '/confidentialite/' : '/en/privacy/';
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL(ogImage, Astro.site);
+const altURLAbs = new URL(altHref, Astro.site);
+const frHref = isFr ? canonicalURL.href : altURLAbs.href;
+const enHref = isFr ? altURLAbs.href : canonicalURL.href;
+const altLangCode = isFr ? 'en' : 'fr';
+const year = new Date().getFullYear();
+const waHref = `https://wa.me/2250566186486?text=${encodeURIComponent(t('wa.text'))}`;
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="author" content="VEKTOR" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#033E46" />
+  <link rel="canonical" href={canonicalURL.href} />
+
+  <!-- Versions linguistiques (SEO) — uniquement si un équivalent existe -->
+  {hasAltPage && (
+    <>
+      <link rel="alternate" hreflang="fr" href={frHref} />
+      <link rel="alternate" hreflang="en" href={enHref} />
+      <link rel="alternate" hreflang="x-default" href={frHref} />
+    </>
+  )}
+
+  <!-- Open Graph -->
+  <meta property="og:type" content={ogType} />
+  <meta property="og:site_name" content="ANYWHERE" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImageURL.href} />
+  <meta property="og:image:alt" content={t('og.imageAlt')} />
+  <meta property="og:url" content={canonicalURL.href} />
+  <meta property="og:locale" content={t('og.locale')} />
+  <meta property="og:locale:alternate" content={t('og.localeAlt')} />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageURL.href} />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" />
+
+  <!-- Flux RSS du blog -->
+  <link rel="alternate" type="application/rss+xml" title="Blog ANYWHERE" href="/rss.xml" />
+
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+  <!-- Sans JavaScript : les sections animées restent visibles -->
+  <noscript>
+    <style>
+      .reveal { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">{t('skip')}</a>
+
+  <!-- ============== HEADER / NAV ============== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrapper">
+      <a href={home} class="logo-link" aria-label={t('logo.homeAria')}>
+        <img src="/assets/logo.png" alt="Logo ANYWHERE" class="logo-img" width="647" height="141" />
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <a href={`${home}#fonctionnalites`} class="nav-link">{t('nav.features')}</a>
+        <a href={`${home}#gammes`} class="nav-link">{t('nav.ranges')}</a>
+        <a href={`${home}#pourquoi`} class="nav-link">{t('nav.why')}</a>
+        {isFr && <a href="/blog/" class="nav-link">{t('nav.blog')}</a>}
+        <a href={`${home}#contact`} class="nav-link">{t('nav.contact')}</a>
+        <a href={altHref} class="lang-switcher" hreflang={altLangCode} aria-label={t('lang.switchAria')}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          {isFr ? 'EN' : 'FR'}
+        </a>
+        <a href="https://anywhere.mkexpertise.com/" class="nav-link nav-login" target="_blank" rel="noopener" aria-label={t('nav.loginAria')}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          {t('nav.login')}
+        </a>
+        <a href={`${home}#contact`} class="btn btn-primary nav-cta">{t('nav.cta')}</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label={t('nav.menuAria')} aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <slot />
+  </main>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="/assets/logo-white.png" alt="ANYWHERE" class="footer-logo" width="647" height="141" loading="lazy" />
+          <p>{t('footer.tagline')}</p>
+          <p class="footer-vektor">{t('footer.solutionPre')}<strong>VEKTOR</strong>{t('footer.solutionPost')}</p>
+          <div class="footer-socials">
+            <a href="https://www.facebook.com/share/17Kr2aPKNx/" target="_blank" rel="noopener" aria-label={t('footer.facebookAria')}>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.03 4.39 11.03 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.49 0-1.95.93-1.95 1.88v2.26h3.33l-.53 3.49h-2.8v8.44C19.61 23.1 24 18.1 24 12.07z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">{t('footer.navHeading')}</h2>
+          <a href={`${home}#fonctionnalites`}>{t('nav.features')}</a>
+          <a href={`${home}#gammes`}>{t('footer.rangesLink')}</a>
+          <a href={`${home}#pourquoi`}>{t('nav.why')}</a>
+          {isFr && <a href="/blog/">{t('nav.blog')}</a>}
+          <a href={`${home}#contact`}>{t('nav.contact')}</a>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">{t('footer.contactHeading')}</h2>
+          <a href="tel:+2250566186486">+225 05 66 18 64 86</a>
+          <a href="mailto:commercial-anywhere@mkexpertise.com">commercial-anywhere@mkexpertise.com</a>
+          <span>Abidjan, Côte d'Ivoire</span>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">{t('footer.accountHeading')}</h2>
+          <a href="https://anywhere.mkexpertise.com/" class="btn btn-outline-light btn-sm" target="_blank" rel="noopener">{t('footer.accountBtn')}</a>
+          <p class="footer-small">{t('footer.accountText')}</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; {year} VEKTOR. {t('footer.rights')}</p>
+        <p class="footer-legal-links">
+          <a href={legalHref}>{t('footer.legal')}</a>
+          <span aria-hidden="true">·</span>
+          <a href={privacyHref}>{t('footer.privacy')}</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <a href={waHref} class="whatsapp-fab" target="_blank" rel="noopener" aria-label={t('wa.aria')}>
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M16 0C7.2 0 0 7.2 0 16c0 2.8.7 5.5 2.1 7.9L0 32l8.3-2.2c2.3 1.3 4.9 1.9 7.7 1.9 8.8 0 16-7.2 16-16S24.8 0 16 0zm0 29.2c-2.5 0-4.9-.7-7-1.9l-.5-.3-4.9 1.3 1.3-4.8-.3-.5C3.3 20.8 2.6 18.5 2.6 16 2.6 8.6 8.6 2.6 16 2.6S29.4 8.6 29.4 16 23.4 29.2 16 29.2zm7.4-9.9c-.4-.2-2.4-1.2-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.3 1.6-.2.3-.5.3-.9.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-.9-2.2-1.3-3-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.4s1.5 3.9 1.7 4.2c.2.3 2.9 4.5 7.1 6.3 1 .4 1.8.7 2.4.9 1 .3 1.9.3 2.6.2.8-.1 2.4-1 2.8-2 .3-1 .3-1.8.2-2-.1-.2-.4-.3-.8-.5z"/>
+    </svg>
+  </a>
+
+  <a href="#main-content" class="back-to-top" id="backToTop" aria-label={t('backToTop')}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </a>
+
+  <script is:inline src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+
+const title = "Page introuvable - ANYWHERE";
+const description = "La page que vous cherchez n'existe pas ou a été déplacée. Retournez à l'accueil du site ANYWHERE.";
+---
+
+<Base title={title} description={description}>
+  <div class="page-head">
+    <div class="container" style="text-align: center;">
+      <h1>Page introuvable</h1>
+      <p class="page-sub">
+        La page que vous cherchez n'existe pas ou a été déplacée.<br />
+        <span lang="en">The page you are looking for does not exist or has been moved.</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="prose" style="text-align: center;">
+    <p>
+      <a href="/" class="btn btn-primary btn-lg">Retour à l'accueil</a>
+    </p>
+    <p>
+      <a href="/en/">Continue in English</a> · <a href="/blog/">Voir le blog</a> · <a href="/#contact">Nous contacter</a>
+    </p>
+  </div>
+</Base>
