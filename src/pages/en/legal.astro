@@ -5,7 +5,8 @@ const title = "Legal notice - ANYWHERE";
 const description = "Legal notice for the ANYWHERE website, a vehicle tracking solution published by VEKTOR in Abidjan, Côte d'Ivoire.";
 ---
 
-<Base title={title} description={description} lang="en" altUrl="/mentions-legales/">
+<Base title={title} description={description} lang="en" altUrl="/mentions-legales/"
+  breadcrumbs={[{ name: 'Home', url: '/en/' }, { name: 'Legal notice', url: '/en/legal/' }]}>
   <div class="page-head">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">

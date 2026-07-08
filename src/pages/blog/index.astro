@@ -12,7 +12,8 @@ const fmtDate = (d) =>
   new Date(d).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description}
+  breadcrumbs={[{ name: 'Accueil', url: '/' }, { name: 'Blog', url: '/blog/' }]}>
   <div class="page-head">
     <div class="container">
       <nav class="breadcrumb" aria-label="Fil d'Ariane">

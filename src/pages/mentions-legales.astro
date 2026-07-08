@@ -5,7 +5,8 @@ const title = "Mentions légales - ANYWHERE";
 const description = "Mentions légales du site ANYWHERE, solution de géolocalisation de véhicules éditée par VEKTOR à Abidjan, Côte d'Ivoire.";
 ---
 
-<Base title={title} description={description} lang="fr" altUrl="/en/legal/">
+<Base title={title} description={description} lang="fr" altUrl="/en/legal/"
+  breadcrumbs={[{ name: 'Accueil', url: '/' }, { name: 'Mentions légales', url: '/mentions-legales/' }]}>
   <div class="page-head">
     <div class="container">
       <nav class="breadcrumb" aria-label="Fil d'Ariane">

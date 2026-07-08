@@ -2,13 +2,16 @@
 import '../styles/global.css';
 import { useTranslations } from '../i18n/ui';
 import type { Lang } from '../i18n/ui';
+import Analytics from '../components/Analytics.astro';
+import { organizationSchema, breadcrumbSchema } from '../config/business';
 
 export interface Props {
   title: string;
   description: string;
   ogImage?: string;
   ogType?: string;
-  jsonLd?: object;
+  jsonLd?: object | object[];
+  breadcrumbs?: { name: string; url: string }[];
   lang?: Lang;
   altUrl?: string;
 }
@@ -19,9 +22,17 @@ const {
   ogImage = '/assets/og-image.png',
   ogType = 'website',
   jsonLd,
+  breadcrumbs,
   lang = 'fr',
   altUrl,
 } = Astro.props;
+
+// Données structurées : LocalBusiness (toutes pages) + fil d'Ariane + schémas de page
+const schemas: object[] = [
+  organizationSchema(),
+  ...(breadcrumbs && breadcrumbs.length ? [breadcrumbSchema(breadcrumbs)] : []),
+  ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []),
+];
 
 const t = useTranslations(lang);
 const isFr = lang === 'fr';
@@ -94,7 +105,7 @@ const waHref = `https://wa.me/2250566186486?text=${encodeURIComponent(t('wa.text
   <!-- Flux RSS du blog -->
   <link rel="alternate" type="application/rss+xml" title="Blog ANYWHERE" href="/rss.xml" />
 
-  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
 
   <!-- Sans JavaScript : les sections animées restent visibles -->
   <noscript>
@@ -208,6 +219,8 @@ const waHref = `https://wa.me/2250566186486?text=${encodeURIComponent(t('wa.text
       <polyline points="18 15 12 9 6 15"/>
     </svg>
   </a>
+
+  <Analytics />
 
   <script is:inline src="/script.js"></script>
 </body>

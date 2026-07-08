@@ -5,6 +5,20 @@
 (function() {
   'use strict';
 
+  // ============== Suivi des conversions (Meta Pixel + GA4) ==============
+  // Délégation de clic : WhatsApp -> Lead, téléphone -> Contact.
+  // Le no-op est géré côté AWTrack tant que le consentement n'est pas accordé.
+  document.addEventListener('click', function (e) {
+    const a = e.target.closest && e.target.closest('a');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (/wa\.me|api\.whatsapp\.com/i.test(href) || a.classList.contains('whatsapp-fab')) {
+      if (window.AWTrack) window.AWTrack.lead('whatsapp');
+    } else if (href.indexOf('tel:') === 0) {
+      if (window.AWTrack) window.AWTrack.contact('phone');
+    }
+  }, true);
+
   // ============== Année dans le footer ==============
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -235,6 +249,15 @@
 
         if (response.ok) {
           showStatus('success', MSG.success);
+          // Conversion "Lead" (Pixel + GA4 + CAPI) avec advanced matching
+          if (window.AWTrack && window.AWTrack.formLead) {
+            const emailEl = form.querySelector('[name="email"]');
+            const phoneEl = form.querySelector('[name="telephone"]');
+            window.AWTrack.formLead({
+              email: emailEl ? emailEl.value : '',
+              phone: phoneEl ? phoneEl.value : ''
+            });
+          }
           form.reset();
           if (window.hcaptcha && typeof window.hcaptcha.reset === 'function') {
             try { window.hcaptcha.reset(); } catch (err) { /* widget absent */ }

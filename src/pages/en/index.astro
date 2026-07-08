@@ -1,28 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { FAQ_EN, faqSchema, serviceSchema } from '../../config/business';
 
 const title = "ANYWHERE - Smart vehicle tracking in Côte d'Ivoire";
 const description = "Track, secure and manage your vehicle fleet in real time with ANYWHERE. Remote engine cut-off, trip history, smart alerts. A VEKTOR solution, Abidjan.";
-
-const localBusiness = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "ANYWHERE",
-  "description": "Smart vehicle tracking solution in Côte d'Ivoire: real-time tracking, remote engine cut-off, trip history and smart alerts. A VEKTOR solution.",
-  "image": "https://anywhere.ci/assets/logo.png",
-  "url": "https://anywhere.ci/en/",
-  "telephone": "+2250566186486",
-  "email": "commercial-anywhere@mkexpertise.com",
-  "priceRange": "$$",
-  "areaServed": { "@type": "Country", "name": "Côte d'Ivoire" },
-  "sameAs": ["https://www.facebook.com/share/17Kr2aPKNx/"],
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Abidjan",
-    "addressCountry": "CI"
-  },
-  "parentOrganization": { "@type": "Organization", "name": "VEKTOR" }
-};
 
 const steps = [
   { t: "You contact us", d: "Request a quote online, by phone or WhatsApp. We advise you on the range that fits your needs." },
@@ -31,26 +12,11 @@ const steps = [
   { t: "You track in real time", d: "Locate, secure and manage your vehicles 24/7, wherever you are." },
 ];
 
-const faqs = [
-  { q: "How is the GPS tracker installed?", a: "Installation is carried out by our technicians in Abidjan, usually in under an hour, without damaging your vehicle. The tracker is fitted discreetly." },
-  { q: "How much does it cost, and what's included?", a: "The subscription includes app access, the SIM card, real-time tracking and the essential features, from 35,000 FCFA, with no commitment." },
-  { q: "Does tracking work everywhere in Côte d'Ivoire?", a: "Yes, across the whole country thanks to the mobile networks (Orange, MTN, Moov), with backup positioning in difficult areas such as tunnels and basements." },
-  { q: "What happens if my vehicle is stolen?", a: "You locate your vehicle in real time and can cut off the engine remotely from the app, then share its position with the authorities." },
-  { q: "Can I track several vehicles from one account?", a: "Yes. Whether you have 1 or 100 vehicles, you manage your entire fleet from a single app, on computer or smartphone." },
-  { q: "Is there a minimum commitment period?", a: "No, our plans have no fixed commitment period: you stay free at any time. We advise you based on your situation." },
-];
+// FAQ : single source in src/config/business.ts (display + structured data)
+const faqs = FAQ_EN;
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": faqs.map((f) => ({
-    "@type": "Question",
-    "name": f.q,
-    "acceptedAnswer": { "@type": "Answer", "text": f.a },
-  })),
-};
-
-const jsonLd = [localBusiness, faqJsonLd];
+// LocalBusiness is injected on every page by Base.astro; here: FAQ + Service
+const jsonLd = [faqSchema(FAQ_EN), serviceSchema('en')];
 ---
 
 <Base title={title} description={description} jsonLd={jsonLd} lang="en" altUrl="/">

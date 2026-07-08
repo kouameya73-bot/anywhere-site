@@ -1,0 +1,228 @@
+---
+// Mesure marketing : Meta Pixel + GA4, chargés SEULEMENT après consentement.
+// IDs lus depuis les variables d'environnement (préfixe PUBLIC_ en Astro).
+const PIXEL_ID = import.meta.env.PUBLIC_META_PIXEL_ID || '';
+const GA_ID = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || '';
+const CAPI_ENDPOINT = '/api/capi'; // fonction Netlify (déduplication serveur)
+---
+
+<div id="aw-consent" class="aw-consent" hidden role="dialog" aria-label="Consentement cookies">
+  <p class="aw-consent-text"></p>
+  <div class="aw-consent-actions">
+    <button type="button" class="aw-consent-refuse" data-aw="refuse"></button>
+    <button type="button" class="aw-consent-accept" data-aw="accept"></button>
+  </div>
+</div>
+
+<script define:vars={{ PIXEL_ID, GA_ID, CAPI_ENDPOINT }}>
+  (function () {
+    var KEY = 'aw-consent';
+    var granted = false;
+    var loaded = false;
+
+    // --- Google Consent Mode v2 : refus par défaut ---
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    if (!window.gtag) window.gtag = gtag;
+    window.gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+
+    function loadGA() {
+      if (!GA_ID) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+      window.gtag('js', new Date());
+      window.gtag('config', GA_ID);
+    }
+
+    function loadPixel() {
+      if (!PIXEL_ID || window.fbq) return;
+      !function (f, b, e, v, n, t, s) {
+        if (f.fbq) return; n = f.fbq = function () {
+          n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+        }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+        n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
+        s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+      }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('consent', 'grant');
+      window.fbq('init', PIXEL_ID);
+      window.fbq('track', 'PageView');
+    }
+
+    function enable() {
+      if (loaded) return;
+      loaded = true; granted = true;
+      window.gtag('consent', 'update', {
+        ad_storage: 'granted',
+        analytics_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+      loadGA();
+      loadPixel();
+      // ViewContent sur les pages présentant l'offre (section Gammes)
+      if (document.getElementById('gammes')) {
+        fire('ViewContent', 'view_item', { content_name: 'Gammes de traceurs GPS ANYWHERE' });
+      }
+    }
+
+    // --- Outils : hash SHA-256 (advanced matching), event_id ---
+    async function sha256(v) {
+      if (!v || !window.crypto || !crypto.subtle) return undefined;
+      var data = new TextEncoder().encode(String(v).trim().toLowerCase());
+      var buf = await crypto.subtle.digest('SHA-256', data);
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return ('0' + b.toString(16)).slice(-2);
+      }).join('');
+    }
+    function digitsOnly(v) { return v ? String(v).replace(/\D/g, '') : ''; }
+    function uuid() {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      return 'e-' + Date.now() + '-' + Math.random().toString(16).slice(2);
+    }
+
+    // --- Envoi d'un événement : Pixel + GA4 + CAPI serveur (même event_id) ---
+    function fire(metaEvent, gaEvent, params, opts) {
+      opts = opts || {};
+      var eventId = opts.eventId || uuid();
+      var userData = opts.userData || null;
+      if (window.fbq) {
+        if (userData && (userData.em || userData.ph)) {
+          window.fbq('init', PIXEL_ID, { em: userData.em || undefined, ph: userData.ph || undefined });
+        }
+        window.fbq('track', metaEvent, params || {}, { eventID: eventId });
+      }
+      if (window.gtag && GA_ID) {
+        window.gtag('event', gaEvent, params || {});
+      }
+      // Déduplication serveur pour les conversions
+      if (CAPI_ENDPOINT && (metaEvent === 'Lead' || metaEvent === 'Contact')) {
+        try {
+          fetch(CAPI_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            keepalive: true,
+            body: JSON.stringify({
+              event_name: metaEvent,
+              event_id: eventId,
+              event_source_url: location.href,
+              user_data: userData || {},
+              custom_data: params || {}
+            })
+          }).catch(function () {});
+        } catch (e) {}
+      }
+      return eventId;
+    }
+
+    // --- API publique (appelée depuis script.js) ---
+    window.AWTrack = {
+      isReady: function () { return granted; },
+      lead: function (source) { if (granted) fire('Lead', 'generate_lead', { method: source || 'whatsapp' }); },
+      contact: function (source) { if (granted) fire('Contact', 'contact', { method: source || 'phone' }); },
+      viewContent: function (name) { if (granted) fire('ViewContent', 'view_item', name ? { content_name: name } : {}); },
+      formLead: async function (data) {
+        if (!granted) return;
+        var ud = {};
+        if (data) { ud.em = await sha256(data.email); ud.ph = await sha256(digitsOnly(data.phone)); }
+        fire('Lead', 'generate_lead', { method: 'form' }, { userData: ud });
+      }
+    };
+
+    // --- Bandeau de consentement ---
+    var isEn = (document.documentElement.lang || 'fr').indexOf('en') === 0;
+    var T = isEn ? {
+      text: 'We use cookies to measure our audience and the effectiveness of our ads. You are free to accept or decline.',
+      accept: 'Accept', refuse: 'Decline', learn: 'Learn more', privacy: '/en/privacy/'
+    } : {
+      text: 'Nous utilisons des cookies pour mesurer notre audience et l’efficacité de nos publicités. Vous êtes libre d’accepter ou de refuser.',
+      accept: 'Accepter', refuse: 'Refuser', learn: 'En savoir plus', privacy: '/confidentialite/'
+    };
+
+    var banner = document.getElementById('aw-consent');
+    function showBanner() {
+      if (!banner) return;
+      banner.querySelector('.aw-consent-text').innerHTML =
+        T.text + ' <a href="' + T.privacy + '">' + T.learn + '</a>';
+      banner.querySelector('[data-aw="accept"]').textContent = T.accept;
+      banner.querySelector('[data-aw="refuse"]').textContent = T.refuse;
+      banner.hidden = false;
+    }
+
+    var choice = null;
+    try { choice = localStorage.getItem(KEY); } catch (e) {}
+    if (choice === 'granted') enable();
+    else if (choice !== 'denied') showBanner();
+
+    if (banner) {
+      banner.addEventListener('click', function (e) {
+        var t = e.target.closest('[data-aw]');
+        if (!t) return;
+        var v = t.getAttribute('data-aw');
+        try { localStorage.setItem(KEY, v === 'accept' ? 'granted' : 'denied'); } catch (e) {}
+        banner.hidden = true;
+        if (v === 'accept') enable();
+      });
+    }
+  })();
+</script>
+
+<style>
+  .aw-consent {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 2000;
+    max-width: 660px;
+    margin: 0 auto;
+    background: var(--brand-dark, #033E46);
+    color: #fff;
+    border-radius: var(--radius, 12px);
+    box-shadow: var(--shadow-xl, 0 24px 60px rgba(3, 62, 70, 0.3));
+    padding: 18px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .aw-consent[hidden] { display: none; }
+  .aw-consent-text { flex: 1 1 260px; margin: 0; color: rgba(255, 255, 255, 0.9); }
+  .aw-consent-text :global(a) { color: #fff; text-decoration: underline; }
+  .aw-consent-actions { display: flex; gap: 10px; flex: 0 0 auto; }
+  .aw-consent-refuse,
+  .aw-consent-accept {
+    border-radius: var(--radius-sm, 6px);
+    padding: 10px 20px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .aw-consent-refuse {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+  .aw-consent-refuse:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); }
+  .aw-consent-accept {
+    background: var(--brand-accent, #0E7C8A);
+    color: #fff;
+    border: none;
+  }
+  .aw-consent-accept:hover { background: var(--brand-accent-hover, #0a6571); }
+  @media (max-width: 520px) {
+    .aw-consent { flex-direction: column; align-items: stretch; gap: 14px; }
+    .aw-consent-actions button { flex: 1; }
+  }
+</style>

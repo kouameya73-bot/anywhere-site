@@ -6,8 +6,9 @@ node_modules/
 .astro/
 # logs
 npm-debug.log*
-# environment
+# environment (ne JAMAIS committer les vraies valeurs)
 .env
-.env.production
+.env.*
+!.env.example
 # macOS / editors
 .DS_Store

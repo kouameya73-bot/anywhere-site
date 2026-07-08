@@ -4,3 +4,14 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Fonctions serverless (Meta Conversions API, côté serveur)
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Alias propre pour la fonction CAPI : /api/capi → /.netlify/functions/capi
+[[redirects]]
+  from = "/api/capi"
+  to = "/.netlify/functions/capi"
+  status = 200

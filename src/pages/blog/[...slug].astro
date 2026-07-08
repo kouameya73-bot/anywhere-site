@@ -15,6 +15,12 @@ const fmtDate = (d) =>
 
 const title = `${post.data.title} - Blog ANYWHERE`;
 
+const breadcrumbs = [
+  { name: 'Accueil', url: '/' },
+  { name: 'Blog', url: '/blog/' },
+  { name: post.data.title, url: `/blog/${post.id}/` },
+];
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -34,6 +40,7 @@ const jsonLd = {
   ogType="article"
   ogImage={post.data.image ?? '/assets/og-image.png'}
   jsonLd={jsonLd}
+  breadcrumbs={breadcrumbs}
 >
   <div class="page-head">
     <div class="container">

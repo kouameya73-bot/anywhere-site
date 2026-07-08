@@ -1,28 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import { FAQ_FR, faqSchema, serviceSchema } from '../config/business';
 
 const title = "ANYWHERE - Solution intelligente de géolocalisation en Côte d'Ivoire";
 const description = "Suivez, sécurisez et maîtrisez votre flotte de véhicules en temps réel avec ANYWHERE. Coupure moteur à distance, historique des trajets, alertes intelligentes. Une solution VEKTOR, Abidjan.";
-
-const localBusiness = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "ANYWHERE",
-  "description": "Solution intelligente de géolocalisation de véhicules en Côte d'Ivoire : suivi en temps réel, coupure moteur à distance, historique des trajets et alertes intelligentes. Une solution VEKTOR.",
-  "image": "https://anywhere.ci/assets/logo.png",
-  "url": "https://anywhere.ci/",
-  "telephone": "+2250566186486",
-  "email": "commercial-anywhere@mkexpertise.com",
-  "priceRange": "$$",
-  "areaServed": { "@type": "Country", "name": "Côte d'Ivoire" },
-  "sameAs": ["https://www.facebook.com/share/17Kr2aPKNx/"],
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Abidjan",
-    "addressCountry": "CI"
-  },
-  "parentOrganization": { "@type": "Organization", "name": "VEKTOR" }
-};
 
 const steps = [
   { t: "Vous nous contactez", d: "Demande de devis en ligne, par téléphone ou WhatsApp. On vous conseille la gamme adaptée à votre besoin." },
@@ -31,26 +12,11 @@ const steps = [
   { t: "Vous suivez en temps réel", d: "Localisez, sécurisez et pilotez vos véhicules 24h/24, où que vous soyez." },
 ];
 
-const faqs = [
-  { q: "Comment se passe l'installation du traceur GPS ?", a: "L'installation est réalisée par nos techniciens à Abidjan, généralement en moins d'une heure, sans abîmer votre véhicule. Le traceur est posé de façon discrète." },
-  { q: "Combien ça coûte, et qu'est-ce qui est inclus ?", a: "L'abonnement comprend l'accès à l'application, la carte SIM, le suivi en temps réel et les fonctionnalités essentielles, à partir de 35 000 FCFA, sans engagement." },
-  { q: "Le suivi fonctionne-t-il partout en Côte d'Ivoire ?", a: "Oui, sur l'ensemble du territoire grâce aux réseaux mobiles (Orange, MTN, Moov), avec un positionnement de secours dans les zones difficiles comme les tunnels et sous-sols." },
-  { q: "Que se passe-t-il si mon véhicule est volé ?", a: "Vous localisez votre véhicule en temps réel et pouvez couper le moteur à distance depuis l'application, puis transmettre sa position aux autorités." },
-  { q: "Puis-je suivre plusieurs véhicules depuis un seul compte ?", a: "Oui. Que vous ayez 1 ou 100 véhicules, vous gérez l'ensemble de votre parc depuis une seule application, sur ordinateur ou smartphone." },
-  { q: "Y a-t-il une durée d'engagement ?", a: "Non, nos offres sont sans engagement de durée : vous restez libre à tout moment. Nous vous conseillons selon votre situation." },
-];
+// FAQ : source unique dans src/config/business.ts (affichage + données structurées)
+const faqs = FAQ_FR;
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": faqs.map((f) => ({
-    "@type": "Question",
-    "name": f.q,
-    "acceptedAnswer": { "@type": "Answer", "text": f.a },
-  })),
-};
-
-const jsonLd = [localBusiness, faqJsonLd];
+// LocalBusiness est injecté sur toutes les pages par Base.astro ; ici : FAQ + Service
+const jsonLd = [faqSchema(FAQ_FR), serviceSchema('fr')];
 ---
 
 <Base title={title} description={description} jsonLd={jsonLd} lang="fr" altUrl="/en/">
