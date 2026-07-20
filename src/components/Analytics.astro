@@ -3,6 +3,7 @@
 // IDs lus depuis les variables d'environnement (préfixe PUBLIC_ en Astro).
 const PIXEL_ID = import.meta.env.PUBLIC_META_PIXEL_ID || '';
 const GA_ID = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || '';
+const ADS_ID = import.meta.env.PUBLIC_GOOGLE_ADS_ID || ''; // Google Ads (AW-...)
 const CAPI_ENDPOINT = '/api/capi'; // fonction Netlify (déduplication serveur)
 ---
 
@@ -14,7 +15,7 @@ const CAPI_ENDPOINT = '/api/capi'; // fonction Netlify (déduplication serveur)
   </div>
 </div>
 
-<script define:vars={{ PIXEL_ID, GA_ID, CAPI_ENDPOINT }}>
+<script define:vars={{ PIXEL_ID, GA_ID, ADS_ID, CAPI_ENDPOINT }}>
   (function () {
     var KEY = 'aw-consent';
     var granted = false;
@@ -32,14 +33,17 @@ const CAPI_ENDPOINT = '/api/capi'; // fonction Netlify (déduplication serveur)
       wait_for_update: 500
     });
 
-    function loadGA() {
-      if (!GA_ID) return;
+    function loadGoogle() {
+      // Une seule librairie gtag.js pour GA4 ET Google Ads
+      var primary = GA_ID || ADS_ID;
+      if (!primary) return;
       var s = document.createElement('script');
       s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + primary;
       document.head.appendChild(s);
       window.gtag('js', new Date());
-      window.gtag('config', GA_ID);
+      if (GA_ID) window.gtag('config', GA_ID);   // Google Analytics 4
+      if (ADS_ID) window.gtag('config', ADS_ID); // Google Ads
     }
 
     function loadPixel() {
@@ -65,7 +69,7 @@ const CAPI_ENDPOINT = '/api/capi'; // fonction Netlify (déduplication serveur)
         ad_user_data: 'granted',
         ad_personalization: 'granted'
       });
-      loadGA();
+      loadGoogle();
       loadPixel();
       // ViewContent sur les pages présentant l'offre (section Gammes)
       if (document.getElementById('gammes')) {
