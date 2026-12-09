@@ -1,0 +1,116 @@
+---
+// Scène « Pourquoi nous » : vue aérienne de nuit d'une ville, des véhicules
+// suivis circulent (animations SVG natives, mises en pause hors écran et
+// désactivées si l'utilisateur demande moins d'animations).
+import Icon from './Icon.astro';
+import { home, type HomeLang } from '../../i18n/home';
+
+export interface Props { lang: HomeLang }
+const { lang } = Astro.props;
+const s = home[lang].fleet;
+
+const xs = [80, 260, 440, 620, 800, 980, 1160, 1340];
+const ys = [90, 250, 410, 570, 730];
+const blocks: { x: number; y: number; w: number; h: number; warm: boolean }[] = [];
+const edgesX = [-40, ...xs, 1480];
+const edgesY = [-40, ...ys, 840];
+for (let i = 0; i < edgesX.length - 1; i++) {
+  for (let j = 0; j < edgesY.length - 1; j++) {
+    blocks.push({
+      x: edgesX[i] + 14,
+      y: edgesY[j] + 14,
+      w: edgesX[i + 1] - edgesX[i] - 28,
+      h: edgesY[j + 1] - edgesY[j] - 28,
+      warm: (i * 7 + j * 3) % 5 === 0,
+    });
+  }
+}
+const vehicles = [
+  { d: 'M80 90 H620 V410 H1160 V730 H1480', dur: 26, begin: -2, trail: true },
+  { d: 'M1340 -40 V250 H800 V570 H260 V840', dur: 30, begin: -11, trail: false },
+  { d: 'M-40 410 H440 V90 H980 V410 H1480', dur: 28, begin: -6, trail: true },
+  { d: 'M1480 570 H980 V250 H620 V-40', dur: 22, begin: -15, trail: false },
+  { d: 'M260 -40 V250 H1340 V570 H1480', dur: 27, begin: -20, trail: false },
+  { d: 'M800 840 V410 H1340 V90 H1480', dur: 24, begin: -4, trail: false },
+  { d: 'M-40 250 H260 V410 H800 V730 H1480', dur: 32, begin: -9, trail: false },
+];
+---
+<section class="fleet-scene" id="pourquoi" data-scene="fleet">
+  <div class="fs-stage">
+    <svg class="fs-map" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label={s.mapAria} data-fs-map>
+      <defs>
+        <pattern id="fsWin" width="16" height="16" patternUnits="userSpaceOnUse">
+          <rect x="3" y="3" width="3" height="3" fill="#7FD3DC" fill-opacity=".16" />
+          <rect x="10" y="9" width="3" height="3" fill="#7FD3DC" fill-opacity=".08" />
+        </pattern>
+        <pattern id="fsWinWarm" width="16" height="16" patternUnits="userSpaceOnUse">
+          <rect x="4" y="5" width="3" height="3" fill="#F6C76B" fill-opacity=".22" />
+          <rect x="11" y="11" width="3" height="3" fill="#F6C76B" fill-opacity=".12" />
+        </pattern>
+        <radialGradient id="fsHalo">
+          <stop offset="0" stop-color="#3FD0C9" stop-opacity=".55" />
+          <stop offset="1" stop-color="#3FD0C9" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="1440" height="800" fill="#041A1E" />
+      <!-- Lagune -->
+      <path d="M-20 620 C 140 580 270 680 430 650 S 620 720 690 820 L-20 820 Z" fill="#06252E" />
+      <path d="M-20 620 C 140 580 270 680 430 650 S 620 720 690 820" fill="none" stroke="#0E7C8A" stroke-opacity=".35" stroke-width="2" />
+      <!-- Îlots + fenêtres éclairées -->
+      <g>
+        {blocks.map((b) => (
+          <g>
+            <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="6" fill="#072328" />
+            <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="6" fill={b.warm ? 'url(#fsWinWarm)' : 'url(#fsWin)'} />
+          </g>
+        ))}
+      </g>
+      <!-- Rues -->
+      <g stroke="#0A2F35" stroke-width="16" fill="none">
+        {xs.map((x) => <line x1={x} y1="-40" x2={x} y2="840" />)}
+        {ys.map((y) => <line x1="-40" y1={y} x2="1480" y2={y} />)}
+      </g>
+      <g stroke="#0E7C8A" stroke-opacity=".18" stroke-width="1.5" fill="none">
+        {xs.map((x) => <line x1={x} y1="-40" x2={x} y2="840" />)}
+        {ys.map((y) => <line x1="-40" y1={y} x2="1480" y2={y} />)}
+      </g>
+      <!-- Historique de deux véhicules -->
+      {vehicles.filter((v) => v.trail).map((v) => (
+        <path d={v.d} fill="none" stroke="#3FD0C9" stroke-opacity=".35" stroke-width="3" stroke-linejoin="round" />
+      ))}
+      <!-- Zone surveillée -->
+      <circle cx="980" cy="250" r="120" fill="#0E7C8A" fill-opacity=".06" stroke="#3FD0C9" stroke-opacity=".5" stroke-width="2" stroke-dasharray="8 8" />
+      <circle class="fs-alert" cx="980" cy="250" r="20" fill="none" stroke="#F6C76B" stroke-width="2" />
+      <!-- Véhicules suivis -->
+      {vehicles.map((v) => (
+        <g class="fs-veh">
+          <circle r="22" fill="url(#fsHalo)" />
+          <circle r="5.5" fill="#DFF7F5" />
+          <animateMotion dur={`${v.dur}s`} begin={`${v.begin}s`} repeatCount="indefinite" path={v.d} />
+        </g>
+      ))}
+    </svg>
+    <div class="fs-fade" aria-hidden="true"></div>
+
+    <div class="container fs-statement">
+      <span class="section-tag on-dark">{s.tag}</span>
+      <h2 class="display fs-title" data-fs-title>
+        <span>{s.titleA}</span>
+        <span class="dim">{s.titleB}</span>
+      </h2>
+    </div>
+  </div>
+
+  <div class="container">
+    <ol class="fs-benefits">
+      {s.benefits.map((b, i) => (
+        <li class="fs-benefit reveal">
+          <span class="fs-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <Icon name={b.icon} class="fs-ic" />
+          <h3>{b.t}</h3>
+          <p>{b.d}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

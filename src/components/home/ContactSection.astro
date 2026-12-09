@@ -1,0 +1,150 @@
+---
+// Contact / devis — le formulaire garde EXACTEMENT les mêmes noms de champs,
+// identifiants et attributs (Web3Forms, hCaptcha, suivi AWTrack dans script.js).
+import Icon from './Icon.astro';
+import { home, type HomeLang } from '../../i18n/home';
+
+export interface Props { lang: HomeLang }
+const { lang } = Astro.props;
+const s = home[lang].contact;
+const f = s.form;
+---
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <span class="section-tag on-dark">{s.tag}</span>
+        <h2 class="display contact-title">
+          <span>{s.titleA}</span>
+          <span class="dim" data-scramble>{s.titleB}</span>
+        </h2>
+        <p class="contact-lead">{s.lead}</p>
+
+        <div class="contact-channels">
+          <a href="tel:+2250566186486" class="contact-channel">
+            <div class="channel-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="channel-label">{s.phone}</span>
+              <strong>+225 05 66 18 64 86</strong>
+            </div>
+          </a>
+
+          <a href="mailto:commercial-anywhere@mkexpertise.com" class="contact-channel">
+            <div class="channel-icon"><Icon name="mail" /></div>
+            <div>
+              <span class="channel-label">{s.email}</span>
+              <strong>commercial-anywhere@mkexpertise.com</strong>
+            </div>
+          </a>
+
+          <a href="https://wa.me/2250566186486" class="contact-channel" target="_blank" rel="noopener">
+            <div class="channel-icon">
+              <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                <path d="M16 0C7.2 0 0 7.2 0 16c0 2.8.7 5.5 2.1 7.9L0 32l8.3-2.2c2.3 1.3 4.9 1.9 7.7 1.9 8.8 0 16-7.2 16-16S24.8 0 16 0zm0 29.2c-2.5 0-4.9-.7-7-1.9l-.5-.3-4.9 1.3 1.3-4.8-.3-.5C3.3 20.8 2.6 18.5 2.6 16 2.6 8.6 8.6 2.6 16 2.6S29.4 8.6 29.4 16 23.4 29.2 16 29.2zm7.4-9.9c-.4-.2-2.4-1.2-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.3 1.6-.2.3-.5.3-.9.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-.9-2.2-1.3-3-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.4s1.5 3.9 1.7 4.2c.2.3 2.9 4.5 7.1 6.3 1 .4 1.8.7 2.4.9 1 .3 1.9.3 2.6.2.8-.1 2.4-1 2.8-2 .3-1 .3-1.8.2-2-.1-.2-.4-.3-.8-.5z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="channel-label">{s.whatsapp}</span>
+              <strong>+225 05 66 18 64 86</strong>
+            </div>
+          </a>
+
+          <div class="contact-channel">
+            <div class="channel-icon"><Icon name="pin" /></div>
+            <div>
+              <span class="channel-label">{s.office}</span>
+              <strong>{s.officeValue}</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrapper reveal">
+        <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="f3442f1a-2a13-49c3-bfb8-5723d416f7ad" />
+          <input type="hidden" name="subject" value={f.subject} />
+          <input type="hidden" name="from_name" value={f.fromName} />
+          <input type="checkbox" name="botcheck" style="display:none" />
+
+          <h3>{f.title}</h3>
+          <p class="form-sub">{f.sub}</p>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="nom">{f.name}</label>
+              <input type="text" id="nom" name="nom" required placeholder={f.namePh} autocomplete="name" />
+            </div>
+            <div class="form-field">
+              <label for="telephone">{f.tel}</label>
+              <input type="tel" id="telephone" name="telephone" required placeholder="+225 ..." autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="email">{f.mail}</label>
+            <input type="email" id="email" name="email" required placeholder={f.mailPh} autocomplete="email" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="profil">{f.profile}</label>
+              <select id="profil" name="profil">
+                {f.profiles.map((o) => <option value={o.v}>{o.l}</option>)}
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="vehicules">{f.vehicles}</label>
+              <select id="vehicules" name="vehicules">
+                {f.vehicleOptions.map((o) => <option value={o.v}>{o.l}</option>)}
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="message">{f.message}</label>
+            <textarea id="message" name="message" rows="4" placeholder={f.messagePh}></textarea>
+          </div>
+
+          <div class="h-captcha" data-captcha="true"></div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">
+            {f.submit}
+            <Icon name="arrowRight" class="btn-arrow" />
+          </button>
+
+          <p class="form-disclaimer">{f.disclaimer}</p>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Chargement différé du captcha : le script tiers (~100 Ko) n'est
+     téléchargé qu'à l'approche de la section contact -->
+<script is:inline>
+  (function () {
+    var loaded = false;
+    function loadCaptcha() {
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'https://web3forms.com/client/script.js';
+      s.async = true;
+      s.defer = true;
+      document.head.appendChild(s);
+    }
+    var target = document.getElementById('contact');
+    if (!target || !('IntersectionObserver' in window)) { loadCaptcha(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { io.disconnect(); loadCaptcha(); }
+      });
+    }, { rootMargin: '900px' });
+    io.observe(target);
+  })();
+</script>
