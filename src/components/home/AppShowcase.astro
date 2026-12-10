@@ -1,0 +1,69 @@
+---
+// ==========================================================================
+// Section « L'application » : captures réelles de l'appli ANYWHERE
+// Images : src/assets/app/ (converties automatiquement en AVIF/WebP au build,
+// chargées en différé). Textes : src/i18n/home.ts → app
+// ==========================================================================
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { home, type HomeLang } from '../../i18n/home';
+import shotMap from '../../assets/app/appli-carte-flotte.png';
+import shotTrips from '../../assets/app/appli-historique-trajets.png';
+
+export interface Props { lang: HomeLang }
+const { lang } = Astro.props;
+const t = home[lang].app;
+const shots = [shotMap, shotTrips];
+const featureIcons = ['pin', 'route', 'users'];
+const chipIcons = ['radar', 'clock'];
+---
+<section class="app-showcase" id="application" data-scene="app">
+  <div class="container app-grid">
+    <div class="app-text">
+      <span class="section-tag">{t.tag}</span>
+      <h2 class="display app-title">
+        <span>{t.titleA}</span>
+        <span class="dim">{t.titleB}</span>
+      </h2>
+      <p class="split-lead">{t.lead}</p>
+      <ul class="app-features">
+        {t.features.map((f, i) => (
+          <li class="app-feature reveal">
+            <span class="app-feature-ic"><Icon name={featureIcons[i]} /></span>
+            <div>
+              <h3>{f.t}</h3>
+              <p>{f.d}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <a href="#contact" class="btn btn-primary btn-lg" data-magnetic>
+        {t.cta}
+        <Icon name="arrowRight" class="btn-arrow" />
+      </a>
+    </div>
+
+    <div class="app-stage">
+      <div class="app-glow" aria-hidden="true"></div>
+      {t.shots.map((s, i) => (
+        <figure class={`app-phone app-phone-${i + 1}`} data-app-phone={i}>
+          <div class="app-screen">
+            <Picture
+              src={shots[i]}
+              alt={s.alt}
+              widths={[280, 496]}
+              sizes="(max-width: 700px) 44vw, 270px"
+              formats={['avif', 'webp']}
+              fallbackFormat="jpg"
+              quality={82}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="app-chip"><Icon name={chipIcons[i]} />{s.chip}</figcaption>
+        </figure>
+      ))}
+      <p class="app-note">{t.note}</p>
+    </div>
+  </div>
+</section>

@@ -1,6 +1,7 @@
 // ==========================================================================
 // ANYWHERE — Scènes animées de l'accueil (GSAP + ScrollTrigger, gratuits)
-// Hero (pose du traceur), Suivi en direct (épinglé), Solutions (texte géant),
+// Hero (pose du traceur), Suivi en direct (épinglé), L'application (captures),
+// Solutions (texte géant),
 // Comment ça marche (itinéraire), Flotte de nuit (parallaxe).
 // Avec « moins d'animations » : rien n'est initialisé, la page reste
 // dans son état final statique (prévu dans le HTML/CSS).
@@ -26,6 +27,7 @@ export function initScenes() {
 
   heroScene();
   trackingScene();
+  appScene();
   solutionsScene();
   howScene();
   fleetScene();
@@ -211,6 +213,45 @@ function trackingScene() {
       anticipatePin: 1,
       invalidateOnRefresh: true,
     },
+  });
+}
+
+/* ======================= 2b. L'APPLICATION (captures) ======================= */
+function appScene() {
+  const sec = $('[data-scene="app"]');
+  if (!sec) return;
+  const phones = $$('[data-app-phone]', sec);
+  const stage = $('.app-stage', sec);
+  if (!phones.length || !stage) return;
+  const mm = gsap.matchMedia();
+  // Grand écran : légère parallaxe, le second téléphone va plus vite
+  mm.add('(min-width: 969px)', () => {
+    phones.forEach((p, i) => {
+      gsap.fromTo(
+        p,
+        { y: 70 + i * 50 },
+        { y: -30 - i * 30, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: 0.6 } }
+      );
+    });
+  });
+  // Mobile : simple entrée
+  mm.add('(max-width: 968px)', () => {
+    gsap.from(phones, {
+      y: 60,
+      opacity: 0,
+      stagger: 0.15,
+      duration: 0.9,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: stage, start: 'top 85%', once: true },
+    });
+  });
+  gsap.from($$('.app-chip', sec), {
+    scale: 0.6,
+    opacity: 0,
+    duration: 0.7,
+    stagger: 0.25,
+    ease: 'back.out(1.8)',
+    scrollTrigger: { trigger: stage, start: 'top 65%', once: true },
   });
 }
 

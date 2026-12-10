@@ -61,6 +61,23 @@ export const home = {
       mapAria:
         "Démonstration animée : un véhicule suivi en temps réel sur une carte, avec historique du trajet, alertes et coupure moteur à distance.",
     },
+    app: {
+      tag: "L'application",
+      titleA: "Toute votre flotte.",
+      titleB: "Dans votre poche.",
+      lead: "Voici l'application ANYWHERE telle que nos clients l'utilisent au quotidien : simple, rapide, accessible sur tous vos appareils.",
+      features: [
+        { t: "Tous vos véhicules sur une carte", d: "Voitures comme deux-roues : chaque véhicule s'affiche en temps réel. Retrouvez-en un en quelques lettres grâce à la recherche." },
+        { t: "Historique jour par jour", d: "Choisissez une date : chaque trajet apparaît avec son heure de départ, sa durée et la distance parcourue, et peut être rejoué sur la carte." },
+        { t: "Votre compte en libre-service", d: "Consultez votre abonnement et gérez votre compte directement depuis l'application." },
+      ],
+      shots: [
+        { chip: "Flotte en temps réel", alt: "Capture de l'application ANYWHERE : carte d'Abidjan affichant en temps réel de nombreux véhicules et deux-roues suivis, avec une barre de recherche de véhicule." },
+        { chip: "Trajets rejouables", alt: "Capture de l'application ANYWHERE : calendrier du mois et liste des trajets de la journée avec heure de départ, durée et distance, chacun pouvant être rejoué." },
+      ],
+      cta: "Demander une démo de l'application",
+      note: "Captures réelles de l'application ANYWHERE.",
+    },
     solutions: {
       tag: "Fonctionnalités",
       marquee: "Suivi · Sécurité · Contrôle · Alertes · Historique ·",
@@ -268,6 +285,23 @@ export const home = {
       cutButton: "Cut the engine",
       mapAria:
         "Animated demo: a vehicle tracked in real time on a map, with trip history, alerts and remote engine cut-off.",
+    },
+    app: {
+      tag: "The app",
+      titleA: "Your whole fleet.",
+      titleB: "In your pocket.",
+      lead: "This is the ANYWHERE app as our customers use it every day: simple, fast and available on all your devices.",
+      features: [
+        { t: "Every vehicle on one map", d: "Cars and motorbikes alike: every vehicle is shown in real time. Find any of them in a few keystrokes with the search bar." },
+        { t: "Day-by-day history", d: "Pick a date: each trip is listed with its start time, duration and distance, and can be replayed on the map." },
+        { t: "Self-service account", d: "Check your subscription and manage your account straight from the app." },
+      ],
+      shots: [
+        { chip: "Live fleet map", alt: "Screenshot of the ANYWHERE app: map of Abidjan showing many tracked cars and motorbikes in real time, with a vehicle search bar." },
+        { chip: "Replayable trips", alt: "Screenshot of the ANYWHERE app: monthly calendar and list of the day's trips with start time, duration and distance, each of which can be replayed." },
+      ],
+      cta: "Request an app demo",
+      note: "Real screenshots of the ANYWHERE app (French interface).",
     },
     solutions: {
       tag: "Features",
