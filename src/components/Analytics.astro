@@ -227,6 +227,8 @@ const CAPI_ENDPOINT = '/api/capi'; // fonction Netlify (déduplication serveur)
   .aw-consent-accept:hover { background: var(--brand-accent-hover, #0a6571); }
   @media (max-width: 520px) {
     .aw-consent { flex-direction: column; align-items: stretch; gap: 14px; }
+    /* En colonne, la base de 260px deviendrait une hauteur : on la neutralise */
+    .aw-consent-text { flex: 0 0 auto; }
     .aw-consent-actions button { flex: 1; }
   }
 </style>

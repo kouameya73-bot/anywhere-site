@@ -115,6 +115,8 @@ anywhere-astro/
 └── src/
     ├── config/
     │   └── business.ts       # ★ CONFIG CENTRALE : infos société, FAQ (FR/EN), données structurées
+    ├── assets/
+    │   └── app/              # Captures de l'application (optimisées en AVIF/WebP au build)
     ├── i18n/
     │   ├── ui.ts             # Dictionnaire de traduction (menu, footer, boutons…)
     │   └── home.ts           # ★ TOUS les textes de la page d'accueil (FR + EN)
@@ -126,6 +128,7 @@ anywhere-astro/
     │       ├── Home.astro            # Assemble toutes les sections de l'accueil
     │       ├── HeroScene.astro       # Scène 1 : véhicule + pose du traceur + signal GPS
     │       ├── TrackingScene.astro   # Scène 2 : « Suivi en direct » (carte, trajet, alertes)
+    │       ├── AppShowcase.astro     # « L'application » : vraies captures dans des téléphones
     │       ├── Solutions.astro       # Section sombre Fonctionnalités (texte géant, onglets)
     │       ├── FleetScene.astro      # Scène « Pourquoi nous » : ville de nuit, flotte suivie
     │       ├── ContactSection.astro  # Contact + formulaire de devis (Web3Forms)
@@ -263,6 +266,7 @@ version EN dans `src/pages/en/`, puis passer à chacune `lang="fr"` / `lang="en"
 | **Les couleurs / polices** | `src/styles/global.css`, bloc `:root` en haut | Voir §9 |
 | **Ajouter un article de blog** | `src/content/blog/` | Voir §10 |
 | **Les infos légales (RCCM, etc.)** | `src/pages/mentions-legales.astro` + `en/legal.astro` | Voir §15 |
+| **Les captures de l'application** | `src/assets/app/` (`appli-carte-flotte.png`, `appli-historique-trajets.png`) | Remplacer les fichiers en gardant les mêmes noms (format portrait ~496×1080). Légendes et textes alternatifs : `src/i18n/home.ts` → `app` |
 
 Après toute modification : `git commit` + `git push` pour publier (voir §6).
 
@@ -302,6 +306,7 @@ Inspirées d'une référence « Site of the Day » (logistique), adaptées à la
 | Scène / effet | Fichier | Description |
 |---|---|---|
 | **Hero** | `HeroScene.astro` + `scenes.ts` → `heroScene()` | Au chargement : l'antenne-traceur descend et se pose sur le toit, le signal GPS part, le repère « Traceur en ligne » apparaît. Au défilement (≥ 900 px) : la scène est épinglée et le véhicule démarre et sort de l'écran. |
+| **L'application** (`#application`) | `AppShowcase.astro` + `appScene()` | Deux vraies captures dans des téléphones ; légère parallaxe au défilement (grand écran), simple apparition sur mobile. |
 | **Suivi en direct** (`#suivi`) | `TrackingScene.astro` + `trackingScene()` | Scène épinglée : le véhicule suit l'itinéraire sur une carte vue du dessus, l'historique se trace, entrée de zone, alerte vitesse (92 km/h), coupure moteur à distance, véhicule immobilisé. Les 4 étapes de texte s'activent tour à tour. |
 | **Fonctionnalités** | `Solutions.astro` + `solutionsScene()` | Texte géant défilant, piliers en colonnes, cartes « projecteur » (halo qui suit la souris). |
 | **Comment ça marche** | `Home.astro` + `howScene()` | L'itinéraire se trace entre les 4 étapes au défilement. |
@@ -370,8 +375,8 @@ la liste `/blog/`, le flux RSS, le plan de site (sitemap). Aucune autre manipula
 
 **Pour modifier les infos de l'entreprise dans les données structurées**
 (adresse, horaires, réseaux sociaux) : éditer **`src/config/business.ts`**, objet `BUSINESS`.
-Les **horaires d'ouverture** (`openingHours`) sont actuellement vides → à compléter pour
-enrichir la fiche Google.
+Les **horaires** (`openingHours`) indiquent une disponibilité **24h/24, 7j/7** : pas
+d'horaires d'ouverture, le support répond en permanence (confirmé par le client, déc. 2026).
 
 **À faire côté comptes** (hors code) :
 - **Google Search Console** : sitemap soumis (peut mettre 24-72 h à être lu sur un domaine récent).
@@ -463,8 +468,7 @@ Société **VEKTOR** (d'après les statuts) :
 
 Pages `mentions-legales.astro` / `en/legal.astro` et `confidentialite.astro` / `en/privacy.astro`.
 
-> ⏳ **À COMPLÉTER** : le **numéro RCCM** (placeholder `【n° RCCM à compléter】` dans les
-> deux pages de mentions légales, FR et EN).
+- **RCCM** : CI-ABJ-03-2026-B12-04663 (renseigné dans les mentions légales FR et EN).
 
 ---
 
@@ -472,10 +476,7 @@ Pages `mentions-legales.astro` / `en/legal.astro` et `confidentialite.astro` / `
 
 | Tâche | Où |
 |---|---|
-| Renseigner le **numéro RCCM** | `mentions-legales.astro` + `en/legal.astro` |
-| Renseigner les **horaires d'ouverture** | `src/config/business.ts` → `BUSINESS.openingHours` |
 | Harmoniser le **lien Facebook du footer** (pointe encore vers l'ancien `/share/…` au lieu de `/people/Anywhere-GPS/…`) | `Base.astro` (section `footer-socials`) |
-| Ajouter de **vraies captures de l'application** (ex. dans la scène « Suivi en direct » ou une section dédiée) | `src/components/home/` |
 | Ajouter une section **témoignages clients** (aucun concurrent local n'en a) | nouvelle section sur l'accueil |
 | **GA4** : marquer `generate_lead` / `contact` comme événements clés | interface GA4 |
 | **Google Ads** : importer les conversions depuis GA4 | interface Google Ads |
@@ -502,6 +503,7 @@ Résumé chronologique de la construction du site (2026) :
 12. **Mesure marketing** : Meta Pixel + GA4 + **Conversions API** serveur + **bandeau de consentement** (Consent Mode v2) + **données structurées** JSON-LD.
 13. **Tag Google Ads** (`AW-18317362607`) intégré au système existant.
 14. **Refonte « scrollytelling »** (décembre 2026) : accueil reconstruit en composants partagés FR/EN (textes dans `src/i18n/home.ts`), scènes animées GSAP/ScrollTrigger (pose du traceur, suivi en direct épinglé, ville de nuit), police Archivo élargie, défilement fluide Lenis, 10 micro-interactions (bouton magnétique, projecteur, cartes 3D, apparition au défilement, en-tête rétractable, retours au survol, menu déroulant, curseur, défilement fluide, retour en haut avec progression). Palette teal conservée.
+15. **Contenus réels** (décembre 2026) : section « L'application » avec de vraies captures de l'appli, numéro **RCCM** dans les mentions légales, disponibilité **24h/24, 7j/7** dans les données structurées, correction du bandeau cookies sur mobile.
 
 ---
 

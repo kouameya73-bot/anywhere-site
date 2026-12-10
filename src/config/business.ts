@@ -28,13 +28,17 @@ export const BUSINESS = {
     addressCountry: 'CI',
   },
 
-  // Horaires d'ouverture. À COMPLÉTER (laisser vide = non affiché dans le JSON-LD).
-  // Exemple :
-  // openingHours: [
+  // Disponibilité : pas d'horaires d'ouverture, le support répond 24h/24, 7j/7
+  // (confirmé par le client, déc. 2026). Laisser vide = non affiché dans le JSON-LD.
+  // Exemple d'horaires classiques :
   //   { days: ['Monday','Tuesday','Wednesday','Thursday','Friday'], opens: '08:00', closes: '18:00' },
-  //   { days: ['Saturday'], opens: '09:00', closes: '13:00' },
-  // ],
-  openingHours: [] as { days: string[]; opens: string; closes: string }[],
+  openingHours: [
+    {
+      days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '00:00',
+      closes: '23:59',
+    },
+  ] as { days: string[]; opens: string; closes: string }[],
 
   // Réseaux sociaux et profils officiels
   sameAs: [
