@@ -1,0 +1,69 @@
+---
+// Section sombre « Fonctionnalités » : texte géant défilant, piliers en colonnes,
+// onglets Essentielles / Avancées avec cartes « projecteur » (suivent le curseur).
+import Icon from './Icon.astro';
+import { home, type HomeLang } from '../../i18n/home';
+
+export interface Props { lang: HomeLang }
+const { lang } = Astro.props;
+const s = home[lang].solutions;
+const marquee = `${s.marquee} ${s.marquee} ${s.marquee}`;
+---
+<section class="solutions" id="fonctionnalites" data-scene="solutions">
+  <div class="sol-marquee" aria-hidden="true">
+    <div class="sol-marquee-row" data-marquee="-1">{marquee}</div>
+    <div class="sol-marquee-row outline" data-marquee="1">{marquee}</div>
+  </div>
+
+  <div class="container">
+    <div class="sol-head reveal">
+      <span class="section-tag on-dark">{s.tag}</span>
+      <h2 class="display sol-title">
+        <span>{s.titleA}</span>
+        <span class="dim" data-scramble>{s.titleB}</span>
+      </h2>
+      <p class="sol-lead">{s.lead}</p>
+    </div>
+
+    <h3 class="sr-only">{s.pillarsTitle}</h3>
+    <div class="sol-pillars">
+      {s.pillars.map((p, i) => (
+        <div class="sol-pillar reveal">
+          <span class="sol-pillar-num">{String(i + 1).padStart(2, '0')}</span>
+          <Icon name={p.icon} class="sol-pillar-ic" />
+          <h4>{p.t}</h4>
+          <p>{p.d}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="features-tabs reveal" role="group">
+      <button class="tab active" data-tab="essentielles" type="button">{s.tabEssential}</button>
+      <button class="tab" data-tab="avancees" type="button">{s.tabAdvanced}</button>
+    </div>
+
+    <div class="features-grid reveal" id="features-essentielles" data-spotlight>
+      {s.essential.map((f) => (
+        <article class="feature-card spot-card">
+          <div class="feature-icon"><Icon name={f.icon} /></div>
+          <h3>{f.t}</h3>
+          <p>{f.d}</p>
+          <span class="badge badge-included">{s.included}</span>
+        </article>
+      ))}
+    </div>
+
+    <div class="features-grid reveal hidden" id="features-avancees" data-spotlight>
+      {s.advanced.map((f) => (
+        <article class="feature-card spot-card is-option">
+          <div class="feature-icon"><Icon name={f.icon} /></div>
+          <h3>{f.t}</h3>
+          <p>{f.d}</p>
+          <span class="badge badge-option">{s.option}</span>
+        </article>
+      ))}
+    </div>
+
+    <p class="features-note reveal">{s.note}</p>
+  </div>
+</section>

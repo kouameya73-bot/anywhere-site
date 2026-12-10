@@ -76,8 +76,9 @@
 - **Fonctions serverless** : **Netlify Functions** — une seule (`netlify/functions/capi.mjs`) pour l'API de conversion Meta.
 - **Sitemap** : plugin `@astrojs/sitemap` (génération automatique).
 - **Styles** : **CSS pur** écrit à la main (`src/styles/global.css`), pas de framework (Tailwind/Bootstrap). Variables CSS dans `:root`.
-- **JavaScript** : **vanilla JS** (`public/script.js`), aucune librairie front (React/Vue…).
-- **Polices** : Google Fonts — **Bricolage Grotesque** (titres) + **Instrument Sans** (texte).
+- **JavaScript** : **vanilla JS** (`public/script.js`) + modules TypeScript dans `src/scripts/` (animations), aucun framework front (React/Vue…).
+- **Animations** : **GSAP 3** + **ScrollTrigger** (scènes pilotées par le défilement, accueil uniquement) et **Lenis** (défilement fluide). Bibliothèques gratuites, installées via npm.
+- **Polices** : Google Fonts — **Archivo** (titres, police variable avec axe de largeur) + **Instrument Sans** (texte).
 - **Node.js** : version **22** (imposée à Netlify via `netlify.toml`).
 
 > Pas de React, pas de base de données, pas de CMS. Un développeur web classique
@@ -115,19 +116,33 @@ anywhere-astro/
     ├── config/
     │   └── business.ts       # ★ CONFIG CENTRALE : infos société, FAQ (FR/EN), données structurées
     ├── i18n/
-    │   └── ui.ts             # Dictionnaire de traduction (menu, footer, boutons…)
+    │   ├── ui.ts             # Dictionnaire de traduction (menu, footer, boutons…)
+    │   └── home.ts           # ★ TOUS les textes de la page d'accueil (FR + EN)
     ├── layouts/
     │   └── Base.astro        # ★ Gabarit commun : <head> SEO, en-tête, pied de page, tracking
     ├── components/
-    │   └── Analytics.astro   # ★ Bandeau de consentement + Meta Pixel + GA4 + Google Ads
+    │   ├── Analytics.astro   # ★ Bandeau de consentement + Meta Pixel + GA4 + Google Ads
+    │   └── home/             # ★ Page d'accueil (partagée FR/EN)
+    │       ├── Home.astro            # Assemble toutes les sections de l'accueil
+    │       ├── HeroScene.astro       # Scène 1 : véhicule + pose du traceur + signal GPS
+    │       ├── TrackingScene.astro   # Scène 2 : « Suivi en direct » (carte, trajet, alertes)
+    │       ├── Solutions.astro       # Section sombre Fonctionnalités (texte géant, onglets)
+    │       ├── FleetScene.astro      # Scène « Pourquoi nous » : ville de nuit, flotte suivie
+    │       ├── ContactSection.astro  # Contact + formulaire de devis (Web3Forms)
+    │       └── Icon.astro            # Jeu d'icônes trait (SVG)
+    ├── scripts/
+    │   ├── smooth.ts         # Défilement fluide (Lenis) + ancres
+    │   ├── interactions.ts   # Curseur, boutons magnétiques, cartes 3D, menu déroulant, en-tête
+    │   └── scenes.ts         # Scènes animées de l'accueil (GSAP + ScrollTrigger)
     ├── content/
     │   └── blog/
     │       └── *.md          # Articles de blog (Markdown)
     ├── content.config.ts     # Schéma des articles de blog
     ├── styles/
-    │   └── global.css        # ★ TOUS les styles + variables de design (:root)
+    │   ├── global.css        # ★ Styles communs + variables de design (:root)
+    │   └── home.css          # ★ Styles de la page d'accueil
     └── pages/                # ★ Chaque fichier = une page du site
-        ├── index.astro           # Accueil FR
+        ├── index.astro           # Accueil FR (appelle components/home/Home.astro)
         ├── mentions-legales.astro
         ├── confidentialite.astro
         ├── 404.astro
@@ -136,7 +151,7 @@ anywhere-astro/
         │   ├── index.astro       # Liste des articles
         │   └── [...slug].astro   # Gabarit d'un article
         └── en/                   # Version anglaise
-            ├── index.astro       # Accueil EN
+            ├── index.astro       # Accueil EN (même composant, lang="en")
             ├── legal.astro
             └── privacy.astro
 ```
@@ -216,9 +231,10 @@ git push
 **Deux sources de traduction :**
 1. **Textes de l'interface** (menu, pied de page, boutons, bandeau cookies) →
    dictionnaire **`src/i18n/ui.ts`** (objets `fr` et `en`).
-2. **Contenu des pages** → **dupliqué** par langue (ex. `index.astro` pour le FR,
-   `en/index.astro` pour l'EN). Pour modifier un texte de la page d'accueil, éditer
-   **les deux** fichiers.
+2. **Page d'accueil** → un seul jeu de composants (`src/components/home/`), et tous
+   ses textes dans **`src/i18n/home.ts`** (objets `fr` et `en`). Modifier un texte de
+   l'accueil = éditer ce fichier (les deux langues côte à côte).
+3. **Pages légales** → dupliquées par langue (`mentions-legales.astro` / `en/legal.astro`, etc.).
 
 **Sélecteur de langue + balises `hreflang`** : gérés automatiquement par `Base.astro`
 via les props `lang` et `altUrl` passées par chaque page.
@@ -233,14 +249,16 @@ version EN dans `src/pages/en/`, puis passer à chacune `lang="fr"` / `lang="en"
 
 | Je veux modifier… | Où | Comment |
 |---|---|---|
-| **Un texte de l'accueil** | `src/pages/index.astro` (FR) **et** `src/pages/en/index.astro` (EN) | Éditer directement le texte dans le HTML |
+| **Un texte de l'accueil** | `src/i18n/home.ts` | Modifier la valeur dans `fr` **et** `en` |
 | **Le menu / le pied de page** | `src/i18n/ui.ts` | Modifier les valeurs FR et EN |
-| **Le prix affiché** | rechercher `35 000 FCFA` (FR) / `35,000 FCFA` (EN) dans `src/pages/` | Remplacer partout |
+| **Le prix affiché** | `src/i18n/home.ts` (`hero.price`) + FAQ dans `src/config/business.ts` | Ne jamais indiquer de durée (pas de « /mois ») |
 | **Les questions/réponses de la FAQ** | `src/config/business.ts` (`FAQ_FR` et `FAQ_EN`) | Source unique : met à jour l'affichage **et** les données structurées |
 | **Le téléphone** | `+2250566186486` (lien) / `+225 05 66 18 64 86` (affiché) | Rechercher/remplacer dans tout le projet |
 | **L'email** | `commercial-anywhere@mkexpertise.com` | Idem |
-| **Le numéro WhatsApp** | `wa.me/2250566186486` | Dans `Base.astro` + `index.astro`/`en/index.astro` (section contact) |
+| **Le numéro WhatsApp** | `wa.me/2250566186486` | Dans `Base.astro` + `src/components/home/ContactSection.astro` |
 | **Le lien Espace client** | `https://anywhere.mkexpertise.com/` | Dans `Base.astro` (en-tête + pied de page) |
+| **Le menu déroulant « Solutions »** | `Base.astro` (tableau `solutions`) + libellés dans `src/i18n/ui.ts` (`nav.*`) | Ajouter/retirer une ligne du tableau |
+| **Les animations** | `src/scripts/scenes.ts` (scènes) et `src/scripts/interactions.ts` (micro-interactions) | Voir §9 « Animations » |
 | **Le logo** | `public/assets/logo.png` (couleur), `logo-white.png` (footer), `favicon.svg`, `apple-touch-icon.png` | Remplacer les fichiers (garder les mêmes noms). Le logo couleur fait 647×141 px |
 | **Les couleurs / polices** | `src/styles/global.css`, bloc `:root` en haut | Voir §9 |
 | **Ajouter un article de blog** | `src/content/blog/` | Voir §10 |
@@ -262,16 +280,50 @@ Défini dans **`src/styles/global.css`**, section `:root` (variables CSS).
 | `--brand-accent` | `#0E7C8A` | Teal (boutons, accents, liens) |
 | `--brand-accent-hover` | `#0a6571` | Teal foncé (survol, contraste texte) |
 | `--brand-light` | `#D6EBED` | Teal très clair (badges, fonds doux) |
-| `--brand-light-2` | `#EAF5F6` | Fond de section « Comment ça marche » |
+| `--brand-light-2` | `#EAF5F6` | Fonds doux, survols |
+| `--paper` | `#F3F5F2` | Fond « papier » des scènes claires (hero, suivi, gammes, FAQ) |
+| `--night` / `--night-2` | `#041A1E` / `#072A30` | Scènes de nuit (Fonctionnalités, Pourquoi nous, Contact) |
+| `--glow` | `#3FD0C9` | Lueur teal sur fonds sombres (icônes, signal GPS) |
 
 **Polices** (variables `--font-display` et `--font-body`) :
-- Titres : **Bricolage Grotesque** (600/700/800)
+- Titres : **Archivo** (500→900, largeur 100→125 %). Les grands titres en capitales
+  utilisent la classe **`.display`** (largeur 125 %, la 2ᵉ ligne `.dim` est grisée).
 - Texte : **Instrument Sans** (400/500/600/700)
 - Chargées depuis Google Fonts dans `Base.astro`.
 
-Le fichier `global.css` contient aussi : boutons, cartes, animations, responsive
-(breakpoints 968 px et 600 px), effets premium (ombres 2 couches, radar du hero,
-liserés au survol), respect de `prefers-reduced-motion`.
+Fichiers : `global.css` (commun : boutons en pilule, en-tête, menu déroulant, curseur,
+bouton retour en haut, pages internes) et `home.css` (accueil). Breakpoints : 1100, 968,
+899 et 700 px.
+
+### Animations (refonte « scrollytelling » 2026)
+
+Inspirées d'une référence « Site of the Day » (logistique), adaptées à la géolocalisation :
+
+| Scène / effet | Fichier | Description |
+|---|---|---|
+| **Hero** | `HeroScene.astro` + `scenes.ts` → `heroScene()` | Au chargement : l'antenne-traceur descend et se pose sur le toit, le signal GPS part, le repère « Traceur en ligne » apparaît. Au défilement (≥ 900 px) : la scène est épinglée et le véhicule démarre et sort de l'écran. |
+| **Suivi en direct** (`#suivi`) | `TrackingScene.astro` + `trackingScene()` | Scène épinglée : le véhicule suit l'itinéraire sur une carte vue du dessus, l'historique se trace, entrée de zone, alerte vitesse (92 km/h), coupure moteur à distance, véhicule immobilisé. Les 4 étapes de texte s'activent tour à tour. |
+| **Fonctionnalités** | `Solutions.astro` + `solutionsScene()` | Texte géant défilant, piliers en colonnes, cartes « projecteur » (halo qui suit la souris). |
+| **Comment ça marche** | `Home.astro` + `howScene()` | L'itinéraire se trace entre les 4 étapes au défilement. |
+| **Pourquoi nous** | `FleetScene.astro` + `fleetScene()` | Ville de nuit vue du ciel avec véhicules suivis (animations SVG natives, en pause hors écran), parallaxe. |
+| Titres | `headingReveals()`, `scrambles()` | Montée ligne par ligne ; effet « décodage » sur certains mots. |
+
+**Micro-interactions** (`interactions.ts`, toutes les pages) : boutons magnétiques
+(`data-magnetic`), cartes 3D inclinables (`data-tilt`, gammes), projecteur
+(`data-spotlight`), curseur personnalisé (anneau, souris uniquement), en-tête qui se
+masque en descendant / réapparaît en remontant, menu déroulant « Solutions »,
+défilement fluide (Lenis), bouton « retour en haut » avec anneau de progression.
+
+**Accessibilité & performances :**
+- Si l'utilisateur a activé « réduire les animations » (réglage système), **rien n'est
+  animé** : la page s'affiche directement dans son état final (trajet complet, alertes
+  visibles). Idem sans JavaScript.
+- GSAP (~46 Ko compressé) n'est chargé **que sur l'accueil**, en module différé ;
+  Lenis (~7 Ko) sur toutes les pages. Aucun script ne bloque l'affichage.
+- Les états animés sont activés par les classes `motion-ok` (sur `<html>`) et
+  `is-live` (sur la scène) ; sans elles, le CSS affiche l'état final statique.
+- Sur mobile/tactile : pas de curseur, d'effet magnétique ni d'inclinaison ; le
+  défilement reste natif.
 
 ---
 
@@ -423,7 +475,7 @@ Pages `mentions-legales.astro` / `en/legal.astro` et `confidentialite.astro` / `
 | Renseigner le **numéro RCCM** | `mentions-legales.astro` + `en/legal.astro` |
 | Renseigner les **horaires d'ouverture** | `src/config/business.ts` → `BUSINESS.openingHours` |
 | Harmoniser le **lien Facebook du footer** (pointe encore vers l'ancien `/share/…` au lieu de `/people/Anywhere-GPS/…`) | `Base.astro` (section `footer-socials`) |
-| Remplacer le **mockup téléphone factice** par de vraies captures de l'application | `index.astro` + `en/index.astro` (section `hero-visual`) |
+| Ajouter de **vraies captures de l'application** (ex. dans la scène « Suivi en direct » ou une section dédiée) | `src/components/home/` |
 | Ajouter une section **témoignages clients** (aucun concurrent local n'en a) | nouvelle section sur l'accueil |
 | **GA4** : marquer `generate_lead` / `contact` comme événements clés | interface GA4 |
 | **Google Ads** : importer les conversions depuis GA4 | interface Google Ads |
@@ -449,6 +501,7 @@ Résumé chronologique de la construction du site (2026) :
 11. **Mise en ligne** : GitHub → Netlify → domaine `anywhere.ci` (DNS Netim) + HTTPS.
 12. **Mesure marketing** : Meta Pixel + GA4 + **Conversions API** serveur + **bandeau de consentement** (Consent Mode v2) + **données structurées** JSON-LD.
 13. **Tag Google Ads** (`AW-18317362607`) intégré au système existant.
+14. **Refonte « scrollytelling »** (décembre 2026) : accueil reconstruit en composants partagés FR/EN (textes dans `src/i18n/home.ts`), scènes animées GSAP/ScrollTrigger (pose du traceur, suivi en direct épinglé, ville de nuit), police Archivo élargie, défilement fluide Lenis, 10 micro-interactions (bouton magnétique, projecteur, cartes 3D, apparition au défilement, en-tête rétractable, retours au survol, menu déroulant, curseur, défilement fluide, retour en haut avec progression). Palette teal conservée.
 
 ---
 
