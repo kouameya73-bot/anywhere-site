@@ -62,7 +62,7 @@
 | **Google Analytics 4** | Statistiques d'audience | `G-FH3M3PFMQV` |
 | **Google Ads** | Publicités Google | `AW-18317362607` |
 | **Google Search Console** | Indexation Google | propriété `anywhere.ci` |
-| **Facebook** | Page de la marque | `facebook.com/people/Anywhere-GPS/61589270121618/` |
+| **Facebook** | Page de la marque | Lien du footer : `facebook.com/share/1WTA2dYaBV/` · adresse permanente (données Google) : `facebook.com/people/Anywhere-GPS/61589270121618/` — même page |
 | **Espace client** (produit séparé) | Application de suivi des clients | `anywhere.mkexpertise.com` (hébergement indépendant, hors de ce projet) |
 
 **Contacts affichés sur le site :** tél. **+225 05 66 18 64 86** · email **commercial-anywhere@mkexpertise.com** · WhatsApp **+225 05 66 18 64 86**.
@@ -476,7 +476,6 @@ Pages `mentions-legales.astro` / `en/legal.astro` et `confidentialite.astro` / `
 
 | Tâche | Où |
 |---|---|
-| Harmoniser le **lien Facebook du footer** (pointe encore vers l'ancien `/share/…` au lieu de `/people/Anywhere-GPS/…`) | `Base.astro` (section `footer-socials`) |
 | Ajouter une section **témoignages clients** (aucun concurrent local n'en a) | nouvelle section sur l'accueil |
 | **GA4** : marquer `generate_lead` / `contact` comme événements clés | interface GA4 |
 | **Google Ads** : importer les conversions depuis GA4 | interface Google Ads |
