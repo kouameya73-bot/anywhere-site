@@ -196,10 +196,11 @@ function initSpotlight() {
     grid.addEventListener('pointermove', (e) => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        grid.querySelectorAll<HTMLElement>('.spot-card').forEach((c) => {
-          const r = c.getBoundingClientRect();
-          c.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(0)}px`);
-          c.style.setProperty('--my', `${(e.clientY - r.top).toFixed(0)}px`);
+        const cards = Array.from(grid.querySelectorAll<HTMLElement>('.spot-card'));
+        const rects = cards.map((c) => c.getBoundingClientRect());
+        cards.forEach((c, i) => {
+          c.style.setProperty('--mx', `${(e.clientX - rects[i].left).toFixed(0)}px`);
+          c.style.setProperty('--my', `${(e.clientY - rects[i].top).toFixed(0)}px`);
         });
       });
     });
