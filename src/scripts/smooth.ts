@@ -6,7 +6,7 @@
 import Lenis from 'lenis';
 
 declare global {
-  interface Window { __awLenis?: Lenis | null }
+  interface Window { __awLenis?: Lenis | null; __awLenisRaf?: number }
 }
 
 /** Décalage supplémentaire des ancres. Lenis applique déjà le
@@ -24,10 +24,23 @@ export function initSmoothScroll(): Lenis | null {
     window.__awLenis = null;
     return null;
   }
-  const lenis = new Lenis({ autoRaf: true, lerp: 0.1 });
+  const lenis = new Lenis({ autoRaf: false, lerp: 0.1 });
   window.__awLenis = lenis;
+  // Boucle d'animation propre à Lenis (pages sans GSAP)
+  const loop = (time: number) => {
+    lenis.raf(time);
+    window.__awLenisRaf = requestAnimationFrame(loop);
+  };
+  window.__awLenisRaf = requestAnimationFrame(loop);
   document.addEventListener('click', onAnchorClick);
   return lenis;
+}
+
+/** Accueil : GSAP reprend la main sur Lenis (une seule boucle d'animation),
+ *  pour que le défilement et les scènes soient calculés dans la même image. */
+export function detachOwnLoop() {
+  if (window.__awLenisRaf) cancelAnimationFrame(window.__awLenisRaf);
+  window.__awLenisRaf = 0;
 }
 
 /** Ancres internes : défilement fluide + historique + focus (accessibilité). */

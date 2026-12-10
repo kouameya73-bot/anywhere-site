@@ -8,7 +8,7 @@
 // ==========================================================================
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { initSmoothScroll, getLenis, ANCHOR_OFFSET } from './smooth';
+import { initSmoothScroll, getLenis, detachOwnLoop, ANCHOR_OFFSET } from './smooth';
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) =>
   root.querySelector<T>(sel);
@@ -23,7 +23,14 @@ export function initScenes() {
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
   const lenis = initSmoothScroll();
-  if (lenis) lenis.on('scroll', ScrollTrigger.update);
+  if (lenis) {
+    // Une seule boucle : Lenis avance au rythme du ticker GSAP (pas de décalage
+    // d'une image entre le défilement et les éléments épinglés / animés).
+    lenis.on('scroll', ScrollTrigger.update);
+    detachOwnLoop();
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
 
   heroScene();
   trackingScene();

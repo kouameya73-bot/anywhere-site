@@ -170,9 +170,9 @@ section { padding: 100px 0; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  /* Fond quasi opaque, sans backdrop-filter : un flou recalculé à chaque image
+     de défilement est très coûteux sur les PC à carte graphique intégrée */
+  background: rgba(255, 255, 255, 0.97);
   border-bottom: 1px solid transparent;
   transition: all var(--t);
 }
@@ -768,14 +768,22 @@ section { padding: 100px 0; }
   box-shadow: var(--shadow-lg);
   z-index: 50;
   transition: transform var(--t), background var(--t);
-  animation: waPulse 2.6s infinite;
+}
+/* Halo animé en transform/opacity (géré par la carte graphique, sans repeindre la page) */
+.whatsapp-fab::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(37, 211, 102, 0.55);
+  pointer-events: none;
+  animation: waPulse 2.6s ease-out infinite;
 }
 .whatsapp-fab:hover { background: #1ebe5d; transform: translateY(-2px) scale(1.05); }
 .whatsapp-fab svg { width: 30px; height: 30px; }
 @keyframes waPulse {
-  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
-  70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+  0% { transform: scale(1); opacity: 1; }
+  70%, 100% { transform: scale(1.5); opacity: 0; }
 }
 
 /* ==========================================================================
@@ -973,17 +981,19 @@ html.lenis { scroll-behavior: auto; }
   position: fixed; left: 0; top: 0; z-index: 9999;
   width: 34px; height: 34px; margin: -17px 0 0 -17px;
   pointer-events: none; opacity: 0;
-  mix-blend-mode: difference;
   transition: opacity 0.25s;
   will-change: transform;
 }
+/* Anneau teal liseré de blanc : lisible sur fonds clairs et sombres, sans
+   mix-blend-mode (qui forçait la recomposition de toute la page au défilement) */
 .cursor-ring::before {
   content: ''; position: absolute; inset: 0; border-radius: 50%;
-  border: 1.5px solid #fff;
+  border: 1.5px solid var(--brand-accent);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
   transition: transform 0.35s var(--ease-out), background-color 0.3s, border-width 0.3s;
 }
 .cursor-ring.is-visible { opacity: 1; }
-.cursor-ring.is-hover::before { transform: scale(1.7); border-width: 1px; background: rgba(255, 255, 255, 0.12); }
+.cursor-ring.is-hover::before { transform: scale(1.7); border-width: 1px; background: rgba(14, 124, 138, 0.1); }
 .cursor-ring.is-down::before { transform: scale(0.8); }
 
 /* ---------- Retour en haut : anneau de progression de lecture ---------- */
