@@ -63,7 +63,7 @@
 | **Google Ads** | Publicités Google | `AW-18317362607` |
 | **Google Search Console** | Indexation Google | propriété `anywhere.ci` |
 | **Facebook** | Page de la marque | Lien du footer : `facebook.com/share/1WTA2dYaBV/` · adresse permanente (données Google) : `facebook.com/people/Anywhere-GPS/61589270121618/` — même page |
-| **Espace client** (produit séparé) | Application de suivi des clients | `anywhere.mkexpertise.com` (hébergement indépendant, hors de ce projet) |
+| **Espace client** (produit séparé) | Application de suivi des clients | `app.anywhere.ci` (hébergement indépendant, hors de ce projet ; anciennement `anywhere.mkexpertise.com`) |
 
 **Contacts affichés sur le site :** tél. **+225 05 66 18 64 86** · email **commercial-anywhere@mkexpertise.com** · WhatsApp **+225 05 66 18 64 86**.
 
@@ -259,7 +259,7 @@ version EN dans `src/pages/en/`, puis passer à chacune `lang="fr"` / `lang="en"
 | **Le téléphone** | `+2250566186486` (lien) / `+225 05 66 18 64 86` (affiché) | Rechercher/remplacer dans tout le projet |
 | **L'email** | `commercial-anywhere@mkexpertise.com` | Idem |
 | **Le numéro WhatsApp** | `wa.me/2250566186486` | Dans `Base.astro` + `src/components/home/ContactSection.astro` |
-| **Le lien Espace client** | `https://anywhere.mkexpertise.com/` | Dans `Base.astro` (en-tête + pied de page) |
+| **Le lien Espace client** | `https://app.anywhere.ci/` | Dans `Base.astro` (en-tête + pied de page) |
 | **Le menu déroulant « Solutions »** | `Base.astro` (tableau `solutions`) + libellés dans `src/i18n/ui.ts` (`nav.*`) | Ajouter/retirer une ligne du tableau |
 | **Les animations** | `src/scripts/scenes.ts` (scènes) et `src/scripts/interactions.ts` (micro-interactions) | Voir §9 « Animations » |
 | **Le logo** | `public/assets/logo.png` (couleur), `logo-white.png` (footer), `favicon.svg`, `apple-touch-icon.png` | Remplacer les fichiers (garder les mêmes noms). Le logo couleur fait 647×141 px |
